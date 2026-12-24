@@ -478,9 +478,7 @@
         // ==========================================
         // 1. 구글 스프레드시트 & 외부 링크 설정
         // ==========================================
-        const SHEET_ID = "1Qm1fFT7X9WYre57t-layLcbslzk2acIb8XOtiEbpOfg";
-        const CSV_URL_S1 = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=0`;
-        const CSV_URL_S2 = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=210774815`;
+        const COURSES_API_URL = "/api/courses";
 
         const LINKS = {
             kpcLogo: "https://lh3.googleusercontent.com/d/1o5JcBhnleA3kyVZlWDtSxeOEOAlB9x01",
@@ -2444,66 +2442,11 @@
             const loadSheetData = useCallback(async () => {
                 setStep('loading');
                 try {
-                    const [res1, res2] = await Promise.all([
-                        fetch(CSV_URL_S1).then(r => {
-                            if (!r.ok) throw new Error("시트1 응답 오류");
-                            return r.text();
-                        }),
-                        fetch(CSV_URL_S2).then(r => {
-                            if (!r.ok) throw new Error("시트2 응답 오류");
-                            return r.text();
-                        })
-                    ]);
-
-                    const rowsS1 = parseCSV(res1);
-                    const rowsS2 = parseCSV(res2);
-                    const detailsMap = {};
-
-                    // 시트1: A(0)제목, B(1)소개, C(2)대상, D(3)목표, E(4)내용, F(5)분야, G(6)차시, H(7)시간, N(13)맛보기강의
-                    rowsS1.slice(2).forEach(row => {
-                        const title = cleanStr(row[0]);
-                        if (title) {
-                            detailsMap[title] = {
-                                title,
-                                intro: cleanStr(row[1]),
-                                target: cleanStr(row[2]),
-                                goal: cleanStr(row[3]),
-                                content: cleanStr(row[4]),
-                                category: cleanStr(row[5]),
-                                sessions: cleanStr(row[6]),
-                                hours: parseFloat(cleanStr(row[7])) || 0,
-                                sampleLink: getSafeUrl(row[13])
-                            };
-                        }
-                    });
-
-                    // 시트2: B(1)제목, C(2)요약소개, D(3)요약대상, E(4)요약목표, F(5)세부분야, G(6)썸네일
-                    const merged = rowsS2
-                        .slice(2)
-                        .filter(row => row.length >= 2 && cleanStr(row[1]))
-                        .map((row, idx) => {
-                            const title = cleanStr(row[1]);
-                            const detail = detailsMap[title] || {};
-                            const summaryCategory = cleanStr(row[5]) || detail.category || "일반";
-                            return {
-                                id: `course_${idx}_${normalize(title).slice(0, 16)}`,
-                                title,
-                                intro: detail.intro || cleanStr(row[2]),
-                                target: detail.target || cleanStr(row[3]),
-                                goal: detail.goal || cleanStr(row[4]),
-                                content: detail.content || "",
-                                category: detail.category || summaryCategory,
-                                sessions: detail.sessions || "",
-                                hours: detail.hours || 0,
-                                sampleLink: detail.sampleLink || "",
-                                summaryIntro: cleanStr(row[2]) || detail.intro || "",
-                                summaryTarget: cleanStr(row[3]) || detail.target || "",
-                                summaryGoal: cleanStr(row[4]) || detail.goal || "",
-                                summaryCategory,
-                                thumbnail: getSafeUrl(row[6])
-                            };
-                        });
-
+                    const res = await fetch(COURSES_API_URL, { headers: { Accept: "application/json" } });
+                    if (!res.ok) throw new Error("과정 API 응답 오류");
+                    const payload = await res.json();
+                    const merged = Array.isArray(payload.courses) ? payload.courses : [];
+                    
                     // 저장된 그룹 과정 데이터 최신화
                     setGroups(prevGroups => prevGroups.map(group => ({
                         ...group,
