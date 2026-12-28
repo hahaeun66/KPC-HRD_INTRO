@@ -401,6 +401,218 @@
         .scrollbar-hide::-webkit-scrollbar { display: none; }
         .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 
+
+        /* === 사업 소개 2안 (플래그십 상품형) 스타일 === */
+        /* 플래그십 타이포그래피 시스템 */
+        .hero-display {
+            font-family: 'Plus Jakarta Sans', 'Pretendard Variable', 'Pretendard', sans-serif;
+            letter-spacing: -0.04em;
+            line-height: 1.08;
+            font-feature-settings: "tnum" 1;
+        }
+        .section-display {
+            font-family: 'Plus Jakarta Sans', 'Pretendard Variable', 'Pretendard', sans-serif;
+            letter-spacing: -0.035em;
+            line-height: 1.14;
+        }
+        .num-tight {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.04em;
+        }
+        .mono-tag {
+            font-family: 'IBM Plex Mono', monospace;
+        }
+
+        /* 토스·애플 감성 은은한 히어로 앰비언트 배경 */
+        .hero-mesh {
+            background:
+                radial-gradient(ellipse 60% 45% at 50% 0%, rgba(229, 24, 55, 0.085) 0%, rgba(229, 24, 55, 0) 70%),
+                radial-gradient(circle at 88% 24%, rgba(251, 113, 133, 0.10) 0%, rgba(251, 113, 133, 0) 42%),
+                radial-gradient(circle at 12% 30%, rgba(15, 23, 42, 0.04) 0%, rgba(15, 23, 42, 0) 40%),
+                #ffffff;
+        }
+
+        /* 다크 프로덕트 쇼케이스 스테이지 (Apple Pro / Linear / Stripe 감성) */
+        .obsidian-stage {
+            background:
+                radial-gradient(ellipse 65% 50% at 50% -10%, rgba(229, 24, 55, 0.24) 0%, rgba(229, 24, 55, 0) 65%),
+                radial-gradient(circle at 10% 90%, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0) 45%),
+                #09090b;
+            contain: layout style;
+        }
+
+        /* 벤토 카드 서피스 (부드러운 애플 라이트/다크 질감) */
+        .bento-light {
+            background: #f8fafc;
+            border: 1px solid rgba(226, 232, 240, 0.85);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .bento-light:hover {
+            transform: translate3d(0, -3px, 0);
+            border-color: rgba(229, 24, 55, 0.26);
+            box-shadow: 0 24px 48px -24px rgba(15, 23, 42, 0.14);
+        }
+        .bento-white {
+            background: #ffffff;
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 12px 32px -20px rgba(15, 23, 42, 0.10);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+        }
+        .bento-white:hover {
+            transform: translate3d(0, -3px, 0);
+            border-color: rgba(229, 24, 55, 0.28);
+            box-shadow: 0 26px 52px -24px rgba(15, 23, 42, 0.15);
+        }
+        .bento-dark {
+            background: linear-gradient(155deg, #11131a 0%, #09090b 100%);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            box-shadow: 0 28px 60px -24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+        }
+        .bento-dark:hover {
+            transform: translate3d(0, -3px, 0);
+            border-color: rgba(255, 255, 255, 0.20);
+        }
+        .bento-crimson {
+            background: linear-gradient(135deg, #E51837 0%, #B9102A 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 26px 56px -20px rgba(229, 24, 55, 0.42);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+        }
+        .bento-crimson:hover {
+            transform: translate3d(0, -3px, 0);
+            box-shadow: 0 32px 64px -20px rgba(229, 24, 55, 0.50);
+        }
+
+        /* 제품 목업 프레임 섀도우 */
+        .device-frame {
+            background: rgba(255, 255, 255, 0.94);
+            border: 1px solid rgba(226, 232, 240, 0.95);
+            box-shadow:
+                0 38px 90px -28px rgba(15, 23, 42, 0.18),
+                0 14px 34px -16px rgba(229, 24, 55, 0.10),
+                inset 0 1px 0 #ffffff;
+        }
+
+        /* 60fps GPU 전용 1회 스크롤 리빌 (등장 후 완전 정지) */
+        .reveal {
+            opacity: 0;
+            transform: translate3d(0, 28px, 0);
+            transition:
+                opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.in {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        .d-1 { transition-delay: 0.06s; }
+        .d-2 { transition-delay: 0.13s; }
+        .d-3 { transition-delay: 0.20s; }
+        .d-4 { transition-delay: 0.27s; }
+
+        /* 가로 비율 바 1회 확장 */
+        .bar-grow {
+            transform-origin: left center;
+            transform: scaleX(0);
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.12s;
+        }
+        .bar-grow.in {
+            transform: scaleX(1);
+        }
+
+        /* 대형 '4' 키네틱 스포트라이트 전환 */
+        @keyframes fourPop {
+            0% { opacity: 0; transform: scale(0.76) translate3d(0, 20px, 0); }
+            100% { opacity: 1; transform: scale(1) translate3d(0, 0, 0); }
+        }
+        .four-pop { animation: fourPop 0.58s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .four-overlay {
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .four-overlay-show { opacity: 1; transform: scale(1); }
+        .four-overlay-hide { opacity: 0; transform: scale(1.18); pointer-events: none; }
+
+        /* 무한 키워드 마키 (저부하 GPU translate3d · 호버 시 일시정지) */
+        @keyframes marqueeLeft {
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-50%, 0, 0); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeLeft 34s linear infinite;
+            will-change: transform;
+        }
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        .marquee-mask {
+            -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+            mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+        }
+
+        /* 커스텀 요금 시뮬레이터 슬라이더 */
+        .price-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            height: 7px;
+            border-radius: 9999px;
+            background: #e2e8f0;
+            outline: none;
+        }
+        .price-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background: #E51837;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 14px rgba(229, 24, 55, 0.40);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        .price-slider::-webkit-slider-thumb:hover { transform: scale(1.12); }
+        .price-slider::-moz-range-thumb {
+            width: 24px;
+            height: 24px;
+            border-radius: 9999px;
+            background: #E51837;
+            border: 4px solid #ffffff;
+            box-shadow: 0 4px 14px rgba(229, 24, 55, 0.40);
+            cursor: pointer;
+        }
+
+        /* 우측 플로팅 네비게이터 */
+        .side-nav-light {
+            background: rgba(255, 255, 255, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 18px 42px -18px rgba(15, 23, 42, 0.14);
+        }
+        .side-nav-dark {
+            background: rgba(20, 20, 24, 0.84);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.55);
+        }
+
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal, .bar-grow, .marquee-track, .four-pop {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+
         /* 인쇄 / PDF 전용 스타일 */
         .print-only { display: none; }
         @media print {
@@ -812,6 +1024,18 @@
                 ),
                 phone: (
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                ),
+                arrowRight: (
+                    <React.Fragment>
+                        <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                    </React.Fragment>
+                ),
+                zap: <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>,
+                shield: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>,
+                barChart: (
+                    <React.Fragment>
+                        <line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/>
+                    </React.Fragment>
                 ),
                 mail: (
                     <React.Fragment>
@@ -2240,11 +2464,1392 @@
             );
         };
 
+
+        // ==========================================
+        // 3-3. 사업 소개 2안 — 플래그십 상품 페이지형 쇼케이스 (v3)
+        // ==========================================
+        const V2_SECTIONS = [
+            { id: 'sec-hero', num: '01', label: '제품 한눈에', desc: '구독형 기업교육의 새로운 기준', dark: false },
+            { id: 'sec-compare', num: '02', label: '왜 바꿀까요?', desc: '기존 교육 vs KPC 아카이브 비교', dark: false },
+            { id: 'sec-bento', num: '03', label: '4가지 핵심 기능', desc: '가격·최신성·AI튜터·담당자 리포트', dark: false },
+            { id: 'sec-catalog', num: '04', label: '1,800+ 콘텐츠', desc: '부문별 커리큘럼 & KAIST LIVE', dark: true },
+            { id: 'sec-pricing', num: '05', label: '요금 & 시뮬레이터', desc: '정부 90% 지원 · 예상 비용 계산', dark: false },
+            { id: 'sec-ecosystem', num: '06', label: '연계 & 도입 절차', desc: '온·오프라인 확장과 3단계 시작', dark: false },
+            { id: 'sec-faq', num: '07', label: '자주 묻는 질문', desc: '도입 전 확인사항 및 상담 문의', dark: false }
+        ];
+
+        const V2_CATALOG_TRACKS = [
+            {
+                id: 'job',
+                label: '직무 역량',
+                count: 1290,
+                ratio: '70.4%',
+                accent: '#E51837',
+                badgeBg: 'bg-rose-500/20 text-rose-300 border-rose-400/30',
+                headline: '실무 현장에 바로 쓰는 1,290개 직무 전문 트랙',
+                desc: '타 기관 대비 압도적인 70% 이상의 직무교육 비중으로 기획·재무부터 생산·품질, 마케팅까지 전 부서를 커버합니다.',
+                tags: ['기획·재무', 'OA 활용', '인사·총무', '유통·물류·무역', '마케팅·영업·CS', '생산·품질', '프로젝트관리', 'ESG 경영'],
+                samples: [
+                    { tag: 'OA 활용', title: '실무 엑셀 데이터 분석 & 대시보드 자동화', meta: '10차시 · 실무 핵심' },
+                    { tag: '기획·재무', title: '비재무 실무자를 위한 재무제표와 원가 분석', meta: '9차시 · 경영 필수' },
+                    { tag: '마케팅·CS', title: '데이터로 성과를 만드는 뉴미디어 마케팅 실전', meta: '12차시 · 최신 트렌드' }
+                ]
+            },
+            {
+                id: 'ai',
+                label: 'AI · DX 특화',
+                count: 295,
+                ratio: '16.1%',
+                accent: '#F59E0B',
+                badgeBg: 'bg-amber-500/20 text-amber-200 border-amber-400/30',
+                headline: '2025 전국 HRD아카이브 AI 콘텐츠 부문 최우수상',
+                desc: '단순 개념을 넘어 ChatGPT 업무효율화, 직무융합, AI 영상 제작까지 일잘러 실무자를 위한 최신 AI 커리큘럼을 매월 업데이트합니다.',
+                tags: ['ChatGPT 활용', '업무효율화(일잘러)', 'AI 리터러시', 'AI 비즈스킬', 'AI 직무융합', 'AI 영상 제작 마스터', '비즈니스모델', '메타버스'],
+                samples: [
+                    { tag: '최우수상', title: '생성형 AI 활용한 기획부터 제작까지 한 번에', meta: 'AI 비즈스킬 · 인기 1위' },
+                    { tag: '실무 자동화', title: '일잘러를 위한 ChatGPT 업무효율화 마스터', meta: '업무 자동화 · 즉시 적용' },
+                    { tag: 'AI 직무융합', title: '의사가 된 인공지능: 산업을 바꾸는 AI 인사이트', meta: '산업별 AI · 최신' }
+                ]
+            },
+            {
+                id: 'common',
+                label: '공통 역량',
+                count: 460,
+                ratio: '25.1%',
+                accent: '#10B981',
+                badgeBg: 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30',
+                headline: '조직의 일하는 방식을 업그레이드하는 460개 공통 스킬',
+                desc: '보고력·커뮤니케이션·문제해결 같은 핵심 직장인 기본기부터 외국어·마음관리 자기계발 복지 콘텐츠까지 모두 담았습니다.',
+                tags: ['커뮤니케이션', '비즈니스매너', '보고력', '자기관리', '문제해결·의사결정', '외국어', '북러닝', '마음관리'],
+                samples: [
+                    { tag: '보고력', title: '결론부터 설득하는 1페이지 기획서 & 보고의 기술', meta: '전 직급 필수' },
+                    { tag: '문제해결', title: '논리적 사고(MECE) 기반 의사결정 프레임워크', meta: '일하는 방식 혁신' },
+                    { tag: '자기계발 복지', title: '비즈니스 영어 회화 & 번아웃 예방 마음관리', meta: '임직원 복지 제공' }
+                ]
+            },
+            {
+                id: 'leadership',
+                label: '리더십 역량',
+                count: 83,
+                ratio: '4.5%',
+                accent: '#3B82F6',
+                badgeBg: 'bg-blue-500/20 text-blue-300 border-blue-400/30',
+                headline: '팀의 성과를 바꾸는 관리자·팔로워 맞춤 리더십',
+                desc: '신임 팀장의 성과 코칭부터 세대 간 갈등관리, 팔로워십, 심리적 안전감 기반 팀워크까지 조직 단계별 리더십을 지원합니다.',
+                tags: ['리더십 일반', '갈등관리', '관리자', '팔로워', '팀워크', '1on1 코칭', '성과관리'],
+                samples: [
+                    { tag: '관리자', title: '성과를 만드는 신임 팀장의 1on1 코칭 리더십', meta: '팀장·파트장 추천' },
+                    { tag: '갈등관리', title: '세대 공존과 협업을 이끄는 조직 갈등 해결법', meta: '중간관리자 핵심' },
+                    { tag: '팀워크', title: '심리적 안전감과 팔로워십으로 강한 팀 만들기', meta: '조직문화 강화' }
+                ]
+            }
+        ];
+
+        const V2_MARQUEE_ITEMS = [
+            'ChatGPT 실무 활용', '기획·재무', 'AI 영상 제작 마스터', 'OA 데이터 자동화',
+            '보고력 · 1페이지 기획서', 'KAIST 산업 AI LIVE', '마케팅·영업·CS', '생산·품질 관리',
+            '신임 팀장 코칭 리더십', '인사·총무 실무', '비즈니스 영어', '문제해결·의사결정',
+            '유통·물류·무역', 'ESG 경영', 'AI 직무융합', '마음관리 · 자기계발'
+        ];
+
+        // 우측 플로팅 네비게이터와 절대 겹치지 않는 반응형 컨테이너
+        const V2_CONTAINER = "max-w-[1360px] mx-auto px-5 sm:px-8 lg:pl-12 lg:pr-[256px] 2xl:px-12";
+
+        // ==========================================
+        // 3. 우측 플로팅 네비게이터 (데스크톱) + 모바일 퀵 점프
+        // ==========================================
+        const V2FloatingSideNav = ({ activeId, onJump, onTop, showTop }) => {
+            const [mobileOpen, setMobileOpen] = useState(false);
+            const current = V2_SECTIONS.find(s => s.id === activeId) || V2_SECTIONS[0];
+            const isDark = Boolean(current.dark);
+
+            return (
+                <React.Fragment>
+                    <aside
+                        aria-label="페이지 섹션 네비게이터"
+                        className="no-print hidden lg:flex fixed right-5 xl:right-7 top-1/2 -translate-y-1/2 z-40 flex-col items-end"
+                    >
+                        <div className={`w-[214px] rounded-3xl p-4 transition-colors duration-300 ${isDark ? 'side-nav-dark text-white' : 'side-nav-light text-zinc-900'}`}>
+                            <div className={`pb-3 mb-3 border-b ${isDark ? 'border-white/15' : 'border-zinc-200/80'}`}>
+                                <div className="flex items-center justify-between mb-1">
+                                    <span className="inline-flex items-center gap-1.5 text-[10px] font-extrabold tracking-widest uppercase text-[#E51837]">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-[#E51837]" />
+                                        NOW VIEWING
+                                    </span>
+                                    <span className="num-tight text-[11px] font-black text-zinc-400">
+                                        {current.num} / 07
+                                    </span>
+                                </div>
+                                <p className={`text-sm font-black leading-snug ${isDark ? 'text-white' : 'text-zinc-950'}`}>
+                                    {current.label}
+                                </p>
+                                <p className={`text-[11.5px] font-semibold mt-0.5 leading-snug break-keep ${isDark ? 'text-zinc-400' : 'text-zinc-500'}`}>
+                                    {current.desc}
+                                </p>
+                            </div>
+
+                            <nav className="space-y-1">
+                                {V2_SECTIONS.map(sec => {
+                                    const active = sec.id === activeId;
+                                    return (
+                                        <button
+                                            key={sec.id}
+                                            type="button"
+                                            onClick={() => onJump(sec.id)}
+                                            className={`w-full px-2.5 py-2 rounded-xl flex items-center justify-between gap-2 text-left transition-all ${
+                                                active
+                                                    ? 'bg-[#E51837] text-white shadow-md shadow-rose-500/25'
+                                                    : isDark
+                                                        ? 'text-zinc-300 hover:bg-white/10 hover:text-white'
+                                                        : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950'
+                                            }`}
+                                        >
+                                            <span className="flex items-center gap-2 min-w-0">
+                                                <span className={`num-tight text-[11px] font-extrabold shrink-0 ${active ? 'text-rose-100' : 'text-zinc-400'}`}>
+                                                    {sec.num}
+                                                </span>
+                                                <span className="text-xs font-extrabold truncate">{sec.label}</span>
+                                            </span>
+                                            <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${active ? 'bg-white' : isDark ? 'bg-white/20' : 'bg-zinc-300'}`} />
+                                        </button>
+                                    );
+                                })}
+                            </nav>
+
+                            {showTop && (
+                                <button
+                                    type="button"
+                                    onClick={onTop}
+                                    className={`mt-3 pt-2.5 w-full border-t flex items-center justify-center gap-1.5 text-[11px] font-extrabold transition-colors ${
+                                        isDark ? 'border-white/15 text-zinc-400 hover:text-white' : 'border-zinc-200/80 text-zinc-500 hover:text-[#E51837]'
+                                    }`}
+                                >
+                                    <SvgIcon name="arrowUp" size={12} /> 맨 위로
+                                </button>
+                            )}
+                        </div>
+                    </aside>
+
+                    {/* 모바일 하단 현재 위치 플로팅 칩 */}
+                    <div className="no-print lg:hidden fixed bottom-5 right-4 left-4 z-40 flex flex-col items-end gap-2 pointer-events-none">
+                        {mobileOpen && (
+                            <div className="pointer-events-auto w-full max-w-xs rounded-3xl p-4 bg-white/95 backdrop-blur-md border border-zinc-200 shadow-2xl space-y-1">
+                                <div className="flex items-center justify-between pb-2 mb-1 border-b border-zinc-100">
+                                    <span className="text-xs font-extrabold text-zinc-500">섹션 바로가기</span>
+                                    <button type="button" onClick={() => setMobileOpen(false)} className="p-1 text-zinc-400 hover:text-zinc-900">
+                                        <SvgIcon name="x" size={16} />
+                                    </button>
+                                </div>
+                                {V2_SECTIONS.map(sec => {
+                                    const active = sec.id === activeId;
+                                    return (
+                                        <button
+                                            key={sec.id}
+                                            type="button"
+                                            onClick={() => { onJump(sec.id); setMobileOpen(false); }}
+                                            className={`w-full px-3 py-2.5 rounded-xl flex items-center justify-between text-left ${
+                                                active ? 'bg-[#E51837] text-white' : 'text-zinc-700 hover:bg-zinc-100'
+                                            }`}
+                                        >
+                                            <span className="flex items-center gap-2">
+                                                <span className={`num-tight text-xs font-extrabold ${active ? 'text-rose-100' : 'text-zinc-400'}`}>{sec.num}</span>
+                                                <span className="text-xs font-extrabold">{sec.label}</span>
+                                            </span>
+                                            <span className={`text-[11px] font-semibold truncate max-w-[135px] ${active ? 'text-rose-100' : 'text-zinc-400'}`}>
+                                                {sec.desc}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+                        )}
+                        <div className="pointer-events-auto flex items-center gap-2">
+                            <button
+                                type="button"
+                                onClick={() => setMobileOpen(v => !v)}
+                                className="px-4 py-3 rounded-full bg-zinc-950/95 backdrop-blur-md text-white shadow-xl border border-white/15 flex items-center gap-2.5"
+                            >
+                                <span className="w-2 h-2 rounded-full bg-[#E51837]" />
+                                <span className="num-tight text-xs font-black text-rose-300">{current.num}</span>
+                                <span className="text-xs font-extrabold">{current.label}</span>
+                                <SvgIcon name={mobileOpen ? 'x' : 'list'} size={14} className="text-zinc-400 ml-0.5" />
+                            </button>
+                            {showTop && (
+                                <button
+                                    type="button"
+                                    onClick={onTop}
+                                    aria-label="맨 위로"
+                                    className="w-11 h-11 rounded-full bg-white/95 border border-zinc-200 text-zinc-900 shadow-lg flex items-center justify-center"
+                                >
+                                    <SvgIcon name="arrowUp" size={18} />
+                                </button>
+                            )}
+                        </div>
+                    </div>
+                </React.Fragment>
+            );
+        };
+
+        // ==========================================
+        // 4. SECTION 01: FLAGSHIP PRODUCT HERO (토스·애플 감성 + 인터랙티브 앱 목업)
+        // ==========================================
+        const V2ProductHero = ({ onJump, introReady = true }) => {
+            const [activePreviewIdx, setActivePreviewIdx] = useState(0);
+            const previewCourses = [
+                {
+                    cat: 'AI 최우수상',
+                    title: '생성형 AI 활용 업무효율화(일잘러 실무)',
+                    hours: '4.0시간 · 12차시',
+                    tag: '직무 역량 · 인기 1위',
+                    accent: 'from-[#E51837] to-[#881337]'
+                },
+                {
+                    cat: 'KAIST LIVE',
+                    title: 'AI X Industry: 반도체·금융·법무 산업 특강',
+                    hours: '실시간 비대면 LIVE',
+                    tag: '참여기업 특별 제공',
+                    accent: 'from-zinc-900 to-zinc-700'
+                },
+                {
+                    cat: '사내 필수 지정',
+                    title: '결론부터 설득하는 1페이지 기획서 & 보고력',
+                    hours: '3.0시간 · 9차시',
+                    tag: '전 직원 공통 필수',
+                    accent: 'from-emerald-600 to-teal-800'
+                }
+            ];
+
+            return (
+                <section id="sec-hero" className="scroll-mt-32 md:scroll-mt-16 hero-mesh pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28 border-b border-zinc-100">
+                    <div className={V2_CONTAINER}>
+                        {/* 상단 히어로 카피 (애플·토스식 넉넉한 여백과 굵은 문장) */}
+                        <div className="max-w-4xl space-y-6">
+                            <div className="flex flex-wrap items-center gap-2.5">
+                                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-zinc-950 text-white text-xs font-extrabold">
+                                    <SvgIcon name="award" size={13} className="text-rose-400" />
+                                    2025 AI 콘텐츠 최우수상
+                                </span>
+                                <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200/80 text-[#E51837] text-xs font-extrabold">
+                                    고용노동부 · 한국산업인력공단 · KPC
+                                </span>
+                            </div>
+
+                            <h1 className="hero-display text-[42px] sm:text-6xl lg:text-[74px] font-black text-zinc-950 break-keep">
+                                연 <span className="text-[#E51837]">1.4만원</span>으로 여는<br />
+                                전 직원 무제한 성장.
+                            </h1>
+
+                            <p className="text-lg sm:text-xl lg:text-[22px] font-semibold text-zinc-600 leading-relaxed max-w-2xl break-keep">
+                                <strong className="text-zinc-950 font-extrabold">KPC HRD 아카이브</strong>는 68년 업력 한국생산성본부의 1,800여 개 직무·AI 이러닝을
+                                <span className="text-[#E51837] font-extrabold"> 넷플릭스처럼 간단하고 유튜브처럼 편리하게</span> 구독하는 기업 전용 학습 플랫폼입니다.
+                            </p>
+
+                            <div className="flex flex-wrap items-center gap-3 pt-2">
+                                <a
+                                    href={LINKS.apply}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 px-7 py-4 rounded-2xl bg-[#E51837] hover:bg-[#BE123C] text-white text-base font-extrabold shadow-lg shadow-rose-500/25 transition-all active:scale-95"
+                                >
+                                    <span>지금 도입 신청하기</span>
+                                    <SvgIcon name="arrowUpRight" size={17} />
+                                </a>
+                                <button
+                                    type="button"
+                                    onClick={() => onJump('sec-pricing')}
+                                    className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-zinc-100 hover:bg-zinc-200/80 text-zinc-950 text-base font-extrabold transition-all active:scale-95"
+                                >
+                                    <span>우리 회사 예상 비용 계산</span>
+                                    <SvgIcon name="arrowRight" size={16} />
+                                </button>
+                                <a
+                                    href={LINKS.introBrochure}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-1.5 px-5 py-4 rounded-2xl bg-white hover:bg-rose-50 border border-zinc-200 text-zinc-700 hover:text-[#E51837] text-sm font-extrabold transition-colors"
+                                >
+                                    <SvgIcon name="bookOpen" size={15} className="text-[#E51837]" />
+                                    소개서 e-Book
+                                </a>
+                            </div>
+                        </div>
+
+                        {/* 인터랙티브 제품 화면 쇼케이스 (SaaS 상품 페이지 핵심 비주얼) */}
+                        <div className="mt-14 lg:mt-16 relative">
+                            <div className="device-frame rounded-[2rem] overflow-hidden">
+                                {/* 앱 상단 크롬 바 */}
+                                <div className="px-5 sm:px-7 py-3.5 bg-zinc-50/90 border-b border-zinc-200/80 flex flex-wrap items-center justify-between gap-3">
+                                    <div className="flex items-center gap-2">
+                                        <span className="w-3 h-3 rounded-full bg-rose-400" />
+                                        <span className="w-3 h-3 rounded-full bg-amber-400" />
+                                        <span className="w-3 h-3 rounded-full bg-emerald-400" />
+                                        <span className="ml-3 mono-tag text-xs font-semibold text-zinc-400 hidden sm:inline">
+                                            onkpc.or.kr / hrd-archive-2026
+                                        </span>
+                                    </div>
+                                    <div className="flex items-center gap-2 text-xs font-bold">
+                                        <span className="px-2.5 py-1 rounded-full bg-rose-50 text-[#E51837]">신청·과제·평가 3無</span>
+                                        <span className="px-2.5 py-1 rounded-full bg-zinc-900 text-white">AI 튜터 탑재</span>
+                                    </div>
+                                </div>
+
+                                {/* 앱 내부 12컬럼 상품 프리뷰 스테이지 */}
+                                <div className="p-5 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch bg-gradient-to-br from-white via-white to-rose-50/35">
+                                    {/* 좌측 7컬럼: 스트리밍 러닝 플레이어 프리뷰 */}
+                                    <div className="lg:col-span-7 flex flex-col justify-between gap-5">
+                                        {/* 선택된 대표 과정 히어로 카드 */}
+                                        <div className={`rounded-3xl bg-gradient-to-br ${previewCourses[activePreviewIdx].accent} p-6 sm:p-8 text-white relative overflow-hidden min-h-[220px] flex flex-col justify-between`}>
+                                            <div className="flex items-center justify-between gap-2">
+                                                <span className="px-3 py-1 rounded-full bg-white/20 backdrop-blur-sm text-xs font-extrabold">
+                                                    {previewCourses[activePreviewIdx].cat}
+                                                </span>
+                                                <span className="text-xs font-bold text-white/80">
+                                                    {previewCourses[activePreviewIdx].hours}
+                                                </span>
+                                            </div>
+                                            <div className="space-y-2 mt-6">
+                                                <p className="text-xs font-bold text-white/75">{previewCourses[activePreviewIdx].tag}</p>
+                                                <h2 className="text-xl sm:text-2xl lg:text-[26px] font-black leading-snug break-keep">
+                                                    {previewCourses[activePreviewIdx].title}
+                                                </h2>
+                                            </div>
+                                            <div className="mt-6 flex items-center justify-between gap-3">
+                                                <div className="flex items-center gap-2.5">
+                                                    <span className="w-10 h-10 rounded-full bg-white text-zinc-950 flex items-center justify-center shadow-lg">
+                                                        <SvgIcon name="play" size={16} className="fill-current ml-0.5" />
+                                                    </span>
+                                                    <span className="text-xs sm:text-sm font-extrabold">클릭 즉시 무제한 재생</span>
+                                                </div>
+                                                <span className="text-xs font-bold text-white/75 hidden sm:inline">NETFLIX · YouTube UX</span>
+                                            </div>
+                                        </div>
+
+                                        {/* 클릭해서 바꿔보는 미니 재생목록 */}
+                                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                            {previewCourses.map((c, idx) => {
+                                                const active = idx === activePreviewIdx;
+                                                return (
+                                                    <button
+                                                        key={c.title}
+                                                        type="button"
+                                                        onClick={() => setActivePreviewIdx(idx)}
+                                                        className={`p-3.5 rounded-2xl text-left border transition-all ${
+                                                            active
+                                                                ? 'bg-zinc-950 text-white border-zinc-950 shadow-md'
+                                                                : 'bg-white hover:bg-zinc-50 text-zinc-800 border-zinc-200/90'
+                                                        }`}
+                                                    >
+                                                        <span className={`text-[10px] font-extrabold ${active ? 'text-rose-300' : 'text-[#E51837]'}`}>{c.cat}</span>
+                                                        <p className="text-xs font-extrabold mt-1 line-clamp-2 leading-snug">{c.title}</p>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    </div>
+
+                                    {/* 우측 5컬럼: 상품 핵심 지표 라이브 위젯 (90% 2초 카운트업) */}
+                                    <div className="lg:col-span-5 flex flex-col gap-4">
+                                        <div className="rounded-3xl bg-zinc-950 text-white p-6 sm:p-7 flex flex-col justify-between gap-3 flex-1">
+                                            <div className="flex items-center justify-between">
+                                                <span className="text-xs font-extrabold uppercase tracking-wider text-rose-400">정부 지원 할인율</span>
+                                                <span className="px-2.5 py-0.5 rounded-full bg-white/10 text-[11px] font-bold text-zinc-200">고용보험 환급</span>
+                                            </div>
+                                            <div className="flex items-baseline gap-2.5">
+                                                <span className="num-tight text-6xl sm:text-[72px] font-black leading-none text-white">
+                                                    <CountUpNumber end={90} start={0} duration={2000} padZero={2} trigger={introReady} />
+                                                    <span className="text-4xl text-[#E51837]">%</span>
+                                                </span>
+                                                <span className="text-base font-extrabold text-zinc-300">교육비 지원</span>
+                                            </div>
+                                            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-bold text-zinc-300">
+                                                <span>우선지원 <strong className="text-white">연 14,000원</strong></span>
+                                                <span className="text-zinc-600">|</span>
+                                                <span>1,000인 미만 <strong className="text-white">연 28,000원</strong></span>
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-4">
+                                            <div className="rounded-3xl bg-zinc-50 border border-zinc-200/80 p-5 space-y-1">
+                                                <span className="text-[11px] font-extrabold text-zinc-500">전체 무제한 콘텐츠</span>
+                                                <p className="num-tight text-3xl sm:text-4xl font-black text-zinc-950">
+                                                    <CountUpNumber end={1800} duration={1500} formatComma={true} trigger={introReady} />
+                                                    <span className="text-[#E51837]">+</span>
+                                                </p>
+                                                <p className="text-[11px] font-bold text-zinc-500">3개년 내 개발 100%</p>
+                                            </div>
+                                            <div className="rounded-3xl bg-rose-50/70 border border-rose-200/70 p-5 space-y-1">
+                                                <span className="text-[11px] font-extrabold text-[#E51837]">압도적 직무 비중</span>
+                                                <p className="num-tight text-3xl sm:text-4xl font-black text-[#E51837]">
+                                                    <CountUpNumber end={70.4} duration={1500} decimals={1} trigger={introReady} />
+                                                    <span className="text-xl">%</span>
+                                                </p>
+                                                <p className="text-[11px] font-bold text-rose-800/80">1,290개 실무 트랙</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        {/* 하단 신뢰 지표 스트립 (Trust Bar) */}
+                        <div className="mt-12 pt-8 border-t border-zinc-200/80 grid grid-cols-2 md:grid-cols-4 gap-6">
+                            {[
+                                { k: 'SINCE 1958', v: '68년 업력 KPC', sub: '산업인력공단 우수훈련기관' },
+                                { k: 'FRESHNESS', v: '3개년 개발 100%', sub: '1년 내 최신 과정 60% 이상' },
+                                { k: 'NO FRICTION', v: '신청·과제·평가 3無', sub: '누적 15시간 시 수료증 발급' },
+                                { k: 'AI AWARD', v: 'AI 콘텐츠 최우수상', sub: 'KAIST 교수진 산업 LIVE 포함' }
+                            ].map(item => (
+                                <div key={item.k} className="space-y-1">
+                                    <p className="mono-tag text-[10px] font-semibold tracking-widest text-zinc-400">{item.k}</p>
+                                    <p className="text-base sm:text-lg font-black text-zinc-950">{item.v}</p>
+                                    <p className="text-xs font-semibold text-zinc-500">{item.sub}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // ==========================================
+        // 5. SECTION 02: BEFORE vs AFTER COMPARISON (상품 전환 포인트)
+        // ==========================================
+        const V2SectionCompare = () => {
+            const [ref, inView] = useInViewOnce(0.14);
+            return (
+                <section id="sec-compare" ref={ref} className="scroll-mt-32 md:scroll-mt-16 py-20 sm:py-28 bg-zinc-50/75 border-b border-zinc-200/70">
+                    <div className={V2_CONTAINER}>
+                        <div className={`reveal max-w-3xl space-y-3 mb-12 sm:mb-14 ${inView ? 'in' : ''}`}>
+                            <span className="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase text-[#E51837]">
+                                WHY SWITCH TO KPC
+                            </span>
+                            <h2 className="section-display text-3xl sm:text-5xl font-black text-zinc-950 break-keep">
+                                기존 기업교육의 한계,<br />
+                                이제 <span className="text-[#E51837]">구독</span>으로 해결하세요.
+                            </h2>
+                            <p className="text-base sm:text-lg font-semibold text-zinc-600 break-keep">
+                                비싼 집합교육과 검증되지 않은 유튜브 사이, 중소·중견기업이 가장 합리적으로 선택할 수 있는 해답입니다.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            {/* BEFORE: 기존 방식 2가지 */}
+                            <div className={`reveal d-1 lg:col-span-5 rounded-3xl bg-white border border-zinc-200/90 p-7 sm:p-9 flex flex-col justify-between gap-7 ${inView ? 'in' : ''}`}>
+                                <div className="space-y-6">
+                                    <div className="flex items-center justify-between">
+                                        <span className="px-3 py-1 rounded-full bg-zinc-100 text-zinc-500 text-xs font-extrabold">BEFORE · 기존 기업교육</span>
+                                        <span className="text-xs font-bold text-zinc-400">비용·품질 딜레마</span>
+                                    </div>
+
+                                    <div className="space-y-5 divide-y divide-zinc-100">
+                                        <div className="space-y-2">
+                                            <h3 className="text-lg sm:text-xl font-black text-zinc-800 flex items-center gap-2">
+                                                <span className="w-6 h-6 rounded-full bg-zinc-100 text-zinc-400 text-xs flex items-center justify-center shrink-0">✕</span>
+                                                집합 교육의 높은 장벽
+                                            </h3>
+                                            <p className="text-sm sm:text-[15px] font-semibold text-zinc-500 leading-relaxed pl-8 break-keep">
+                                                기대 이상의 비싼 교육비와 출장비 정산, 그리고 교육 기간 동안 발생하는 <strong className="text-zinc-700">현업 업무 공백</strong>까지 매번 부담해야 했습니다.
+                                            </p>
+                                        </div>
+
+                                        <div className="pt-5 space-y-2">
+                                            <h3 className="text-lg sm:text-xl font-black text-zinc-800 flex items-center gap-2">
+                                                <span className="w-6 h-6 rounded-full bg-zinc-100 text-zinc-400 text-xs flex items-center justify-center shrink-0">✕</span>
+                                                유튜브·인터넷의 검증 리스크
+                                            </h3>
+                                            <p className="text-sm sm:text-[15px] font-semibold text-zinc-500 leading-relaxed pl-8 break-keep">
+                                                바쁜 직원들이 스스로 노하우를 찾지만, 누구도 책임지지 않는 <strong className="text-zinc-700">거짓 정보와 저품질 자료</strong> 속에서 시간을 낭비합니다.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/70 text-xs font-bold text-zinc-500 flex items-center justify-between">
+                                    <span>교육 성과 측정 · 수료 관리</span>
+                                    <span className="text-zinc-400">담당자 수작업 부담</span>
+                                </div>
+                            </div>
+
+                            {/* AFTER: KPC HRD 아카이브 (강렬한 프로덕트 하이라이트) */}
+                            <div className={`reveal d-2 lg:col-span-7 bento-dark rounded-3xl p-7 sm:p-10 text-white flex flex-col justify-between gap-8 relative overflow-hidden ${inView ? 'in' : ''}`}>
+                                <div
+                                    aria-hidden="true"
+                                    className="absolute -right-16 -top-16 w-72 h-72 rounded-full pointer-events-none"
+                                    style={{ background: 'radial-gradient(circle, rgba(229,24,55,0.34) 0%, rgba(229,24,55,0) 70%)' }}
+                                />
+
+                                <div className="relative z-10 space-y-6">
+                                    <div className="flex flex-wrap items-center justify-between gap-2">
+                                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#E51837] text-white text-xs font-extrabold">
+                                            <SvgIcon name="sparkles" size={12} /> AFTER · KPC HRD 아카이브
+                                        </span>
+                                        <span className="text-xs font-bold text-rose-300">고용노동부 공식 지원 사업</span>
+                                    </div>
+
+                                    <h3 className="section-display text-3xl sm:text-4xl font-black leading-tight break-keep">
+                                        가격은 <span className="text-rose-400">90% 더 가볍게</span>,<br />
+                                        콘텐츠는 <span className="text-white">68년 KPC 검증</span>으로 확실하게.
+                                    </h3>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+                                        {[
+                                            { t: '연 1.4~2.8만원 무제한', d: '추가 비용 없이 11월 30일까지 전 과정 자유 수강' },
+                                            { t: '업무 공백 ZERO', d: 'PC·모바일로 원하는 시간에 10분 마이크로러닝' },
+                                            { t: '검증된 현업 전문가 강사진', d: '매월 QI 품질 검증을 통과한 최신 직무·AI 과정' },
+                                            { t: '담당자 자동 리포트', d: '수료·만족도·사전/사후 역량 진단 한눈에 관리' }
+                                        ].map(pt => (
+                                            <div key={pt.t} className="p-4 rounded-2xl bg-white/[0.06] border border-white/10 space-y-1">
+                                                <p className="text-sm font-black text-white flex items-center gap-2">
+                                                    <span className="w-4 h-4 rounded-full bg-[#E51837] text-white inline-flex items-center justify-center shrink-0">
+                                                        <SvgIcon name="check" size={10} />
+                                                    </span>
+                                                    {pt.t}
+                                                </p>
+                                                <p className="text-xs font-semibold text-zinc-400 pl-6 leading-relaxed">{pt.d}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                <div className="relative z-10 pt-5 border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-bold text-zinc-300">
+                                    <span>참여 대상: 상시근로자 1,000인 미만 중소·중견기업 (고용보험 가입 근로자)</span>
+                                    <span className="text-rose-400 font-extrabold">환급 정산 KPC 직접 처리 →</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // ==========================================
+        // 6. SECTION 03: APPLE-STYLE BENTO GRID (대형 '4' 오프닝 + 비대칭 4기능 쇼케이스)
+        // ==========================================
+        const V2SectionBento = () => {
+            const [ref, inView] = useInViewOnce(0.18);
+            const [phase, setPhase] = useState('idle'); // idle | hero | settled
+            const [runKey, setRunKey] = useState(0);
+
+            useEffect(() => {
+                if (!inView) return;
+                setPhase('hero');
+                const t = setTimeout(() => setPhase('settled'), 1050);
+                return () => clearTimeout(t);
+            }, [inView, runKey]);
+
+            return (
+                <section id="sec-bento" ref={ref} className="scroll-mt-32 md:scroll-mt-16 py-20 sm:py-28 bg-white">
+                    <div className={`${V2_CONTAINER} relative min-h-[600px] flex items-center`}>
+                        {/* 대형 '4' 스포트라이트 인트로 (클릭 시 즉시 스킵) */}
+                        {phase !== 'idle' && (
+                            <div
+                                key={runKey}
+                                onClick={() => phase === 'hero' && setPhase('settled')}
+                                className={`four-overlay absolute inset-0 z-20 flex flex-col items-center justify-center text-center select-none bg-white/90 ${
+                                    phase === 'hero' ? 'four-overlay-show cursor-pointer' : 'four-overlay-hide'
+                                }`}
+                            >
+                                <div className="four-pop flex flex-col items-center">
+                                    <span className="px-4 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-xs font-extrabold tracking-widest uppercase text-[#E51837] mb-2">
+                                        4 CORE ADVANTAGES
+                                    </span>
+                                    <span className="num-tight text-[190px] sm:text-[250px] font-black leading-none text-[#E51837]">
+                                        4
+                                    </span>
+                                    <p className="text-xl sm:text-3xl font-black text-zinc-950 -mt-2">
+                                        KPC 아카이브가 압도적인 <span className="text-[#E51837]">4가지 이유</span>
+                                    </p>
+                                </div>
+                            </div>
+                        )}
+
+                        {/* 본문 애플 스타일 비대칭 벤토 그리드 */}
+                        <div className={`w-full space-y-12 transition-all duration-700 ${phase === 'settled' ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>
+                            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                                <div className="space-y-3">
+                                    <div className="flex items-center gap-3">
+                                        <span className="text-xs font-extrabold tracking-widest uppercase text-[#E51837]">CORE FEATURES</span>
+                                        <button
+                                            type="button"
+                                            onClick={() => setRunKey(k => k + 1)}
+                                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-rose-50 text-[11px] font-bold text-zinc-500 hover:text-[#E51837] transition-colors"
+                                        >
+                                            <SvgIcon name="refresh" size={10} /> ‘4’ 다시보기
+                                        </button>
+                                    </div>
+                                    <h2 className="section-display text-3xl sm:text-5xl font-black text-zinc-950 break-keep">
+                                        학습자부터 교육담당자까지,<br />
+                                        <span className="text-[#E51837]">완벽하게 설계된 4가지 핵심 기능</span>
+                                    </h2>
+                                </div>
+
+                                <div className="flex items-center gap-4 px-5 py-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 self-start lg:self-auto">
+                                    <span className="num-tight text-4xl font-black text-[#E51837]">
+                                        <CountUpNumber end={47} duration={1100} trigger={phase === 'settled'} />%
+                                    </span>
+                                    <div className="text-xs leading-snug text-zinc-600 font-bold">
+                                        <p className="font-black text-zinc-950">2026 HRD Trend 최우선 과제</p>
+                                        <p>기술변화에 따른 재교육·업스킬링</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* 12컬럼 비대칭 벤토 그리드 (7+5 / 5+7) */}
+                            <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                                {/* BENTO 01 (7컬럼): 90% 교육비 할인 + 비주얼 가격표 */}
+                                <div className="lg:col-span-7 bento-crimson rounded-[2rem] p-7 sm:p-9 text-white flex flex-col justify-between gap-6">
+                                    <div className="space-y-3">
+                                        <span className="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">01 · 압도적 가성비</span>
+                                        <h3 className="text-2xl sm:text-3xl font-black leading-tight break-keep">
+                                            중소·중견기업 최대 90% 교육비 할인
+                                        </h3>
+                                        <p className="text-sm sm:text-base font-semibold text-rose-100 leading-relaxed max-w-xl">
+                                            고용보험에 가입된 만 15세 이상 근로자라면 기업 부담금만으로 1년 내내 전 과정을 무제한 이용할 수 있습니다.
+                                        </p>
+                                    </div>
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                                        <div className="p-5 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/20">
+                                            <p className="text-xs font-bold text-rose-100">우선지원대상 기업</p>
+                                            <p className="num-tight text-3xl font-black mt-1">14,000<span className="text-base font-bold ml-1">원/인</span></p>
+                                        </div>
+                                        <div className="p-5 rounded-2xl bg-black/20 border border-white/15">
+                                            <p className="text-xs font-bold text-rose-100">1,000인 미만 대규모 기업</p>
+                                            <p className="num-tight text-3xl font-black mt-1">28,000<span className="text-base font-bold ml-1">원/인</span></p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* BENTO 02 (5컬럼): 68년 업력 최신 직무 중심 */}
+                                <div className="lg:col-span-5 bento-light rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between gap-6">
+                                    <div className="space-y-3">
+                                        <span className="inline-block px-3 py-1 rounded-full bg-zinc-900 text-white text-xs font-extrabold">02 · 68년 업력 KPC</span>
+                                        <h3 className="text-2xl font-black text-zinc-950 leading-tight">
+                                            오래된 강의 없는<br />100% 최신 실무 콘텐츠
+                                        </h3>
+                                        <p className="text-sm sm:text-[15px] font-semibold text-zinc-600 leading-relaxed break-keep">
+                                            매월 QI 검증을 거친 신규 AI·DX 과정을 업로드하며, 외국어·마음관리 등 임직원 복지 콘텐츠까지 포함합니다.
+                                        </p>
+                                    </div>
+
+                                    <div className="space-y-2.5">
+                                        {[
+                                            { label: '3개년 내 개발 과정', val: '100%', w: '100%', cls: 'bg-zinc-950' },
+                                            { label: '직무 교육 콘텐츠 비중', val: '70%+', w: '72%', cls: 'bg-[#E51837]' },
+                                            { label: '1개년 내 신규 개발', val: '60%+', w: '62%', cls: 'bg-rose-400' }
+                                        ].map(bar => (
+                                            <div key={bar.label} className="space-y-1">
+                                                <div className="flex justify-between text-xs font-extrabold text-zinc-700">
+                                                    <span>{bar.label}</span>
+                                                    <span className="num-tight text-zinc-950">{bar.val}</span>
+                                                </div>
+                                                <div className="h-2 rounded-full bg-zinc-200 overflow-hidden">
+                                                    <div className={`h-full rounded-full ${bar.cls}`} style={{ width: bar.w }} />
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* BENTO 03 (5컬럼): AI 튜터 & 3無 시스템 (미니 채팅 UI 목업) */}
+                                <div className="lg:col-span-5 bento-white rounded-[2rem] p-7 sm:p-9 flex flex-col justify-between gap-6">
+                                    <div className="space-y-3">
+                                        <span className="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200 text-xs font-extrabold">03 · AI 튜터 &amp; 3無</span>
+                                        <h3 className="text-2xl font-black text-zinc-950 leading-tight">
+                                            학습 장벽은 없애고,<br />AI 튜터가 밀착 지원
+                                        </h3>
+                                        <p className="text-sm sm:text-[15px] font-semibold text-zinc-600 leading-relaxed break-keep">
+                                            역량진단 기반 AI 큐레이션과 모든 강의 내용을 STT 학습한 AI 튜터를 제공합니다. 누적 15시간 달성 시 수료증이 자동 발급됩니다.
+                                        </p>
+                                    </div>
+
+                                    {/* 3無 배지 + AI 튜터 버블 목업 */}
+                                    <div className="space-y-3">
+                                        <div className="grid grid-cols-3 gap-2 text-center">
+                                            {['수강신청 無', '과제 제출 無', '시험 평가 無'].map(pill => (
+                                                <div key={pill} className="py-2.5 px-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs font-black text-zinc-800">
+                                                    {pill}
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <div className="p-3.5 rounded-2xl bg-blue-50/75 border border-blue-200/70 flex items-start gap-2.5">
+                                            <span className="w-7 h-7 rounded-full bg-blue-600 text-white text-[11px] font-black flex items-center justify-center shrink-0">AI</span>
+                                            <p className="text-xs font-bold text-blue-950 leading-relaxed">
+                                                “방금 수강하신 3차시 엑셀 피벗 핵심 요약과 실무 적용 프롬프트를 정리해 드릴까요?”
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                {/* BENTO 04 (7컬럼): HRD 담당자 Insight & 분석 Report (미니 대시보드 SVG) */}
+                                <div className="lg:col-span-7 bento-dark rounded-[2rem] p-7 sm:p-9 text-white flex flex-col justify-between gap-6">
+                                    <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                                        <div className="md:col-span-7 space-y-3">
+                                            <span className="inline-block px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-extrabold">
+                                                04 · HRD 담당자 Insight
+                                            </span>
+                                            <h3 className="text-2xl sm:text-3xl font-black leading-tight break-keep">
+                                                교육담당자의 인사이트에<br />불을 밝히는 분석 Report
+                                            </h3>
+                                            <ul className="space-y-2 text-sm font-semibold text-zinc-300 pt-1">
+                                                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />수료자 관리 · 만족도 · 사전/사후 역량 비교</li>
+                                                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />우리 회사 핵심 사내 필수 과목 지정 및 노출</li>
+                                                <li className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />종료 시 동종업계 대비 결과 분석 Report 제공</li>
+                                            </ul>
+                                        </div>
+
+                                        {/* 미니 역량 향상 리포트 UI 카드 */}
+                                        <div className="md:col-span-5 rounded-2xl bg-white/[0.06] border border-white/10 p-5 space-y-4">
+                                            <div className="flex items-center justify-between text-xs font-bold">
+                                                <span className="text-zinc-300">사전/사후 역량 리포트</span>
+                                                <span className="text-emerald-400 font-black">+24.8% ↑</span>
+                                            </div>
+                                            <div className="flex items-end justify-between gap-2 h-24 pt-2">
+                                                {[
+                                                    { l: '직무', h1: '42%', h2: '84%' },
+                                                    { l: 'AI', h1: '30%', h2: '92%' },
+                                                    { l: '보고', h1: '52%', h2: '78%' },
+                                                    { l: '리더', h1: '45%', h2: '74%' }
+                                                ].map(col => (
+                                                    <div key={col.l} className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                                                        <div className="w-full flex items-end justify-center gap-1 h-full">
+                                                            <div className="w-2.5 rounded-t bg-white/20" style={{ height: col.h1 }} />
+                                                            <div className="w-2.5 rounded-t bg-[#E51837]" style={{ height: col.h2 }} />
+                                                        </div>
+                                                        <span className="text-[10px] font-bold text-zinc-400">{col.l}</span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                            <div className="flex items-center justify-between text-[10px] font-bold text-zinc-400 pt-2 border-t border-white/10">
+                                                <span>동종업계 상위 12%</span>
+                                                <span className="text-white">PDF 자동 리포트</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // ==========================================
+        // 7. SECTION 04: DARK OBSIDIAN CATALOG (1,800+ 인터랙티브 탐색 + 무한 마키)
+        // ==========================================
+        const V2SectionCatalog = () => {
+            const [ref, inView] = useInViewOnce(0.12);
+            const [activeTrackId, setActiveTrackId] = useState('job');
+            const activeTrack = V2_CATALOG_TRACKS.find(t => t.id === activeTrackId) || V2_CATALOG_TRACKS[0];
+
+            return (
+                <section id="sec-catalog" ref={ref} className="scroll-mt-32 md:scroll-mt-16 obsidian-stage text-white py-24 sm:py-28 overflow-hidden">
+                    <div className={V2_CONTAINER}>
+                        {/* 상단 1,800+ 타이틀 (0 -> 1,800 1초 카운트업) */}
+                        <div className={`reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 ${inView ? 'in' : ''}`}>
+                            <div className="space-y-3">
+                                <span className="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest uppercase text-rose-400">
+                                    CONTENT LIBRARY · 31 ARCHIVES
+                                </span>
+                                <h2 className="section-display text-4xl sm:text-5xl lg:text-[60px] font-black text-white break-keep">
+                                    68년 노하우가 집약된<br />
+                                    <span className="num-tight text-[#E51837]">
+                                        <CountUpNumber end={1800} start={0} duration={1000} formatComma={true} trigger={inView} />여 개
+                                    </span>{' '}
+                                    검증 콘텐츠.
+                                </h2>
+                            </div>
+                            <a
+                                href={LINKS.fullBrochure}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="self-start lg:self-auto inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white hover:bg-rose-50 text-zinc-950 text-sm font-extrabold transition-all active:scale-95"
+                            >
+                                <span>전체 과정 브로슈어 보기</span>
+                                <SvgIcon name="arrowUpRight" size={16} className="text-[#E51837]" />
+                            </a>
+                        </div>
+
+                        {/* 비율 요약 바 */}
+                        <div className={`reveal d-1 mb-10 space-y-3 ${inView ? 'in' : ''}`}>
+                            <div className="w-full h-3 rounded-full bg-white/10 overflow-hidden flex gap-1">
+                                <div className={`bar-grow bg-[#E51837] h-full rounded-l-full ${inView ? 'in' : ''}`} style={{ width: '70.4%' }} />
+                                <div className={`bar-grow bg-emerald-400 h-full ${inView ? 'in' : ''}`} style={{ width: '25.1%' }} />
+                                <div className={`bar-grow bg-blue-400 h-full rounded-r-full ${inView ? 'in' : ''}`} style={{ width: '4.5%' }} />
+                            </div>
+                            <div className="flex flex-wrap items-center justify-between gap-3 text-xs sm:text-sm font-bold text-zinc-300">
+                                <span className="inline-flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-[#E51837]" />직무 역량 1,290개 (70.4%)</span>
+                                <span className="inline-flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />공통 역량 460개 (25.1%)</span>
+                                <span className="inline-flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-blue-400" />리더십 역량 83개 (4.5%)</span>
+                                <span className="inline-flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full bg-amber-400" />AI·DX 특화 295개 (16.1%)</span>
+                            </div>
+                        </div>
+
+                        {/* 인터랙티브 트랙 탐색 탭 */}
+                        <div className={`reveal d-2 space-y-6 ${inView ? 'in' : ''}`}>
+                            <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide pb-1">
+                                {V2_CATALOG_TRACKS.map(track => {
+                                    const active = track.id === activeTrackId;
+                                    return (
+                                        <button
+                                            key={track.id}
+                                            type="button"
+                                            onClick={() => setActiveTrackId(track.id)}
+                                            className={`shrink-0 px-5 py-3 rounded-2xl text-sm font-extrabold border transition-all flex items-center gap-2 ${
+                                                active
+                                                    ? 'bg-white text-zinc-950 border-white shadow-lg'
+                                                    : 'bg-white/[0.05] text-zinc-300 border-white/10 hover:bg-white/10 hover:text-white'
+                                            }`}
+                                        >
+                                            <span>{track.label}</span>
+                                            <span className={`num-tight text-xs px-2 py-0.5 rounded-full ${active ? 'bg-zinc-950 text-white' : 'bg-white/10 text-zinc-300'}`}>
+                                                {track.count.toLocaleString()}
+                                            </span>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            {/* 선택된 트랙 상세 패널 */}
+                            <div className="rounded-[2rem] bg-white/[0.04] border border-white/10 p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                                <div className="lg:col-span-6 space-y-5">
+                                    <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border text-xs font-extrabold ${activeTrack.badgeBg}`}>
+                                        {activeTrack.label} · {activeTrack.count.toLocaleString()}개 ({activeTrack.ratio})
+                                    </span>
+                                    <h3 className="text-2xl sm:text-3xl font-black text-white leading-snug break-keep">
+                                        {activeTrack.headline}
+                                    </h3>
+                                    <p className="text-sm sm:text-base font-semibold text-zinc-300 leading-relaxed break-keep">
+                                        {activeTrack.desc}
+                                    </p>
+                                    <div className="flex flex-wrap gap-2 pt-2">
+                                        {activeTrack.tags.map(tag => (
+                                            <span key={tag} className="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/10 text-xs font-bold text-zinc-100">
+                                                #{tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* 대표 샘플 과정 카드 3개 */}
+                                <div className="lg:col-span-6 space-y-3">
+                                    <p className="mono-tag text-[11px] font-semibold tracking-widest uppercase text-zinc-400">
+                                        FEATURED TRACKS
+                                    </p>
+                                    {activeTrack.samples.map((sp, i) => (
+                                        <div key={sp.title} className="p-5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.10] border border-white/10 transition-colors flex items-center justify-between gap-4">
+                                            <div className="space-y-1">
+                                                <div className="flex items-center gap-2">
+                                                    <span className="num-tight text-xs font-black text-rose-400">0{i + 1}</span>
+                                                    <span className="px-2 py-0.5 rounded bg-white/10 text-[10px] font-extrabold text-zinc-200">{sp.tag}</span>
+                                                    <span className="text-[11px] font-semibold text-zinc-400">{sp.meta}</span>
+                                                </div>
+                                                <p className="text-sm sm:text-base font-extrabold text-white break-keep">{sp.title}</p>
+                                            </div>
+                                            <span className="w-8 h-8 rounded-full bg-white/10 text-white flex items-center justify-center shrink-0">
+                                                <SvgIcon name="play" size={12} className="fill-current ml-0.5" />
+                                            </span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+
+                            {/* KAIST 산업별 LIVE 특별 배너 */}
+                            <div className="rounded-3xl bg-gradient-to-r from-[#E51837] via-[#C4122D] to-[#881337] p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5">
+                                <div className="space-y-1.5">
+                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-black/25 text-xs font-extrabold text-rose-100">
+                                        <SvgIcon name="zap" size={12} /> 참여기업 특별 무료 제공 · 11회차 운영
+                                    </span>
+                                    <h3 className="text-xl sm:text-2xl font-black text-white">
+                                        KAIST 교수진과 함께하는 산업별 실시간 LIVE 특강
+                                    </h3>
+                                    <p className="text-sm font-semibold text-rose-100">
+                                        AI X Industry Series · AI Trend, 의료, 반도체, 금융, 법무 등 업종별 심화 인사이트
+                                    </p>
+                                </div>
+                                <span className="shrink-0 px-5 py-3 rounded-2xl bg-white/15 border border-white/25 text-sm font-extrabold text-white self-start md:self-auto">
+                                    어디서나 비대면 LIVE 참여
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* 하단 무한 스크롤 키워드 마키 (풀-블리드) */}
+                    <div className="mt-14 marquee-wrap marquee-mask overflow-hidden select-none">
+                        <div className="marquee-track flex items-center gap-3">
+                            {[...V2_MARQUEE_ITEMS, ...V2_MARQUEE_ITEMS].map((kw, idx) => (
+                                <span
+                                    key={idx}
+                                    className="px-4 py-2 rounded-full bg-white/[0.06] border border-white/10 text-xs sm:text-sm font-bold text-zinc-300 whitespace-nowrap"
+                                >
+                                    {kw}
+                                </span>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // ==========================================
+        // 8. SECTION 05: SAAS PRICING & INLINE SIMULATOR (상품 페이지 핵심 전환 섹션)
+        // ==========================================
+        const V2SectionPricing = () => {
+            const [ref, inView] = useInViewOnce(0.14);
+            const [plan, setPlan] = useState('preferred'); // preferred | large
+            const [people, setPeople] = useState(50);
+
+            const unitPrice = plan === 'preferred' ? 14000 : 28000;
+            const regularUnit = 140000;
+            const totalPrice = people * unitPrice;
+            const totalSaved = people * (regularUnit - unitPrice);
+            const perMonth = Math.round(unitPrice / 12);
+
+            return (
+                <section id="sec-pricing" ref={ref} className="scroll-mt-32 md:scroll-mt-16 py-24 sm:py-28 bg-white border-b border-zinc-100">
+                    <div className={V2_CONTAINER}>
+                        <div className={`reveal max-w-3xl space-y-3 mb-12 ${inView ? 'in' : ''}`}>
+                            <span className="text-xs font-extrabold tracking-widest uppercase text-[#E51837]">TRANSPARENT PRICING</span>
+                            <h2 className="section-display text-3xl sm:text-5xl font-black text-zinc-950 break-keep">
+                                직원 1인당 커피 3잔 값으로<br />
+                                <span className="text-[#E51837]">1년 내내 무제한</span> 구독.
+                            </h2>
+                            <p className="text-base sm:text-lg font-semibold text-zinc-600 break-keep">
+                                별도 환급 신청 절차 없이 기업부담금만 납부하면, 정부 지원금은 KPC가 직접 정산합니다.
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                            {/* 좌측 7컬럼: 2개 요금 플랜 카드 */}
+                            <div className={`reveal d-1 lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 ${inView ? 'in' : ''}`}>
+                                {[
+                                    {
+                                        id: 'preferred',
+                                        badge: 'MOST POPULAR · 90% 지원',
+                                        title: '우선지원대상 기업',
+                                        price: '14,000',
+                                        sub: '월 환산 약 1,167원 / 인',
+                                        points: ['고용보험 우선지원대상 중소기업', '1,800+ 전 과정 무제한 수강', 'AI 튜터 · 역량진단 · 담당자 리포트', 'KAIST 산업별 LIVE 특강 포함']
+                                    },
+                                    {
+                                        id: 'large',
+                                        badge: '80% 지원 · 중견/대규모',
+                                        title: '1,000인 미만 기업',
+                                        price: '28,000',
+                                        sub: '월 환산 약 2,333원 / 인',
+                                        points: ['상시근로자 1,000인 미만 대규모 사업장', '1,800+ 전 과정 무제한 수강', '사내 필수 이수 과목 지정 기능', '종료 시 동종업계 분석 Report 제공']
+                                    }
+                                ].map(item => {
+                                    const selected = plan === item.id;
+                                    return (
+                                        <button
+                                            key={item.id}
+                                            type="button"
+                                            onClick={() => setPlan(item.id)}
+                                            className={`text-left rounded-[2rem] p-7 border-2 transition-all flex flex-col justify-between gap-6 ${
+                                                selected
+                                                    ? 'border-[#E51837] bg-rose-50/40 shadow-xl shadow-rose-500/10'
+                                                    : 'border-zinc-200 bg-white hover:border-zinc-300'
+                                            }`}
+                                        >
+                                            <div className="space-y-4">
+                                                <div className="flex items-center justify-between gap-2">
+                                                    <span className={`px-3 py-1 rounded-full text-[11px] font-extrabold ${selected ? 'bg-[#E51837] text-white' : 'bg-zinc-100 text-zinc-600'}`}>
+                                                        {item.badge}
+                                                    </span>
+                                                    <span className={`w-5 h-5 rounded-full flex items-center justify-center border ${selected ? 'bg-[#E51837] border-[#E51837] text-white' : 'border-zinc-300'}`}>
+                                                        {selected && <SvgIcon name="check" size={12} />}
+                                                    </span>
+                                                </div>
+                                                <div>
+                                                    <h3 className="text-xl font-black text-zinc-950">{item.title}</h3>
+                                                    <div className="flex items-baseline gap-1 mt-2">
+                                                        <span className="num-tight text-4xl font-black text-zinc-950">{item.price}</span>
+                                                        <span className="text-sm font-extrabold text-zinc-500">원 / 인 · 연</span>
+                                                    </div>
+                                                    <p className="text-xs font-bold text-[#E51837] mt-1">{item.sub}</p>
+                                                </div>
+                                            </div>
+
+                                            <ul className="space-y-2.5 pt-4 border-t border-zinc-200/80 text-xs sm:text-[13.5px] font-bold text-zinc-700">
+                                                {item.points.map(p => (
+                                                    <li key={p} className="flex items-start gap-2">
+                                                        <SvgIcon name="check" size={14} className="text-[#E51837] shrink-0 mt-0.5" />
+                                                        <span>{p}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </button>
+                                    );
+                                })}
+                            </div>
+
+                            {/* 우측 5컬럼: 즉시 체감하는 인터랙티브 인원·절감액 시뮬레이터 */}
+                            <div className={`reveal d-2 lg:col-span-5 bento-dark rounded-[2rem] p-7 sm:p-8 text-white flex flex-col justify-between gap-6 ${inView ? 'in' : ''}`}>
+                                <div className="space-y-5">
+                                    <div className="flex items-center justify-between">
+                                        <span className="text-xs font-extrabold uppercase tracking-wider text-rose-400">INSTANT ESTIMATOR</span>
+                                        <a
+                                            href={LINKS.preferredCheck}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="text-xs font-bold text-zinc-300 hover:text-white underline inline-flex items-center gap-1"
+                                        >
+                                            우선지원 대상 확인 <SvgIcon name="arrowUpRight" size={12} />
+                                        </a>
+                                    </div>
+
+                                    {/* 인원 슬라이더 */}
+                                    <div className="space-y-3">
+                                        <div className="flex items-baseline justify-between">
+                                            <span className="text-sm font-bold text-zinc-300">참여 인원</span>
+                                            <span className="num-tight text-3xl font-black text-white">
+                                                {people.toLocaleString()}<span className="text-base font-bold text-zinc-400 ml-1">명</span>
+                                            </span>
+                                        </div>
+                                        <input
+                                            type="range"
+                                            min="5"
+                                            max="500"
+                                            step="5"
+                                            value={people}
+                                            onChange={(e) => setPeople(Number(e.target.value))}
+                                            className="w-full price-slider"
+                                        />
+                                        <div className="flex flex-wrap gap-1.5">
+                                            {[10, 30, 50, 100, 300, 500].map(n => (
+                                                <button
+                                                    key={n}
+                                                    type="button"
+                                                    onClick={() => setPeople(n)}
+                                                    className={`px-3 py-1 rounded-lg text-xs font-extrabold transition-colors ${
+                                                        people === n ? 'bg-[#E51837] text-white' : 'bg-white/10 text-zinc-300 hover:bg-white/20'
+                                                    }`}
+                                                >
+                                                    {n}명
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+
+                                    {/* 실시간 산출 결과 */}
+                                    <div className="pt-5 border-t border-white/15 space-y-2">
+                                        <p className="text-xs font-bold text-zinc-400">최종 예상 기업 부담금 (VAT 포함)</p>
+                                        <p className="num-tight text-4xl sm:text-5xl font-black text-white">
+                                            {totalPrice.toLocaleString()}<span className="text-xl font-bold text-zinc-300 ml-1">원</span>
+                                        </p>
+                                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs font-bold">
+                                            <span className="text-emerald-400">정부 지원 절감액 약 {totalSaved.toLocaleString()}원</span>
+                                            <span className="text-zinc-400">인당 월 약 {perMonth.toLocaleString()}원</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <a
+                                    href={LINKS.apply}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="w-full py-4 rounded-2xl bg-[#E51837] hover:bg-[#BE123C] text-white text-sm sm:text-base font-extrabold flex items-center justify-center gap-2 shadow-lg transition-all active:scale-95"
+                                >
+                                    <span>이 조건으로 도입 신청하기</span>
+                                    <SvgIcon name="arrowUpRight" size={16} />
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // ==========================================
+        // 9. SECTION 06: ECOSYSTEM & 3-STEP ONBOARDING (활용 가이드 + 신청 방법 통합 흐름)
+        // ==========================================
+        const V2SectionEcosystem = () => {
+            const [ref, inView] = useInViewOnce(0.14);
+            return (
+                <section id="sec-ecosystem" ref={ref} className="scroll-mt-32 md:scroll-mt-16 py-24 sm:py-28 bg-zinc-50/75 border-b border-zinc-200/70">
+                    <div className={V2_CONTAINER}>
+                        {/* Part A: 온·오프라인 종합 HRD 확장 */}
+                        <div className="space-y-10">
+                            <div className={`reveal max-w-3xl space-y-3 ${inView ? 'in' : ''}`}>
+                                <span className="text-xs font-extrabold tracking-widest uppercase text-[#E51837]">FULL-STACK HRD ECOSYSTEM</span>
+                                <h2 className="section-display text-3xl sm:text-5xl font-black text-zinc-950 break-keep">
+                                    이러닝으로 시작해<br />
+                                    <span className="text-[#E51837]">온·오프라인 인재 육성</span>까지 하나로.
+                                </h2>
+                                <p className="text-base sm:text-lg font-semibold text-zinc-600 break-keep">
+                                    산업인력공단 인증 우수훈련기관 KPC는 단순 온라인 교육으로 끝내지 않고 라이브·대면·자격·컨설팅까지 연계합니다.
+                                </p>
+                            </div>
+
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                                {[
+                                    { n: '01', badge: 'Online', cls: 'bg-rose-50 text-[#E51837]', title: 'HRD 아카이브', desc: '사전 역량진단 기반 AI 큐레이션 및 1,800여 개 무제한 학습' },
+                                    { n: '02', badge: '실시간 LIVE', cls: 'bg-indigo-50 text-indigo-700', title: '산업별 특화 라이브', desc: 'KAIST 교수진과 함께하는 업종별 AI 실시간 비대면 특강' },
+                                    { n: '03', badge: 'ON · OFF', cls: 'bg-emerald-50 text-emerald-700', title: '인재키움 프리미엄', desc: '대면·비대면·방문교육 지원 및 우선지원기업 90% 환급' },
+                                    { n: '04', badge: 'Total HRD', cls: 'bg-zinc-900 text-white', title: '자격·인증·컨설팅', desc: 'Ai-pot·SMAT 자격, NCSI·NBCI 인증 및 사업재편 컨설팅' }
+                                ].map((c, idx) => (
+                                    <div key={c.n} className={`reveal d-${idx + 1} bento-white rounded-3xl p-6 flex flex-col justify-between gap-4 ${inView ? 'in' : ''}`}>
+                                        <div className="flex items-center justify-between">
+                                            <span className="num-tight text-2xl font-black text-[#E51837]">{c.n}</span>
+                                            <span className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold ${c.cls}`}>{c.badge}</span>
+                                        </div>
+                                        <div className="space-y-1.5">
+                                            <h3 className="text-lg font-black text-zinc-950">{c.title}</h3>
+                                            <p className="text-sm font-semibold text-zinc-600 leading-relaxed break-keep">{c.desc}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+
+                        {/* Part B: 3단계 간편 도입 스텝 */}
+                        <div className={`reveal d-2 mt-20 pt-16 border-t border-zinc-200/90 space-y-10 ${inView ? 'in' : ''}`}>
+                            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                                <div className="space-y-2">
+                                    <span className="text-xs font-extrabold tracking-widest uppercase text-zinc-400">SIMPLE 3-STEP ONBOARDING</span>
+                                    <h3 className="section-display text-3xl sm:text-4xl font-black text-zinc-950 break-keep">
+                                        단 한 번의 신청으로 <span className="text-[#E51837]">11월 30일</span>까지 무제한
+                                    </h3>
+                                </div>
+                                <span className="self-start lg:self-auto px-4 py-2 rounded-full bg-white border border-zinc-200 text-xs sm:text-sm font-extrabold text-zinc-800">
+                                    최소 수강 4개월 · 7월까지 신규 신청 및 상담 가능
+                                </span>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                {[
+                                    {
+                                        step: 'STEP 01', title: 'ON KPC 교육 신청', dark: false,
+                                        lines: ['교육 신청 페이지 바로가기 클릭', '또는 onkpc.or.kr → [HRD 아카이브] → [신청하기 및 문의]']
+                                    },
+                                    {
+                                        step: 'STEP 02', title: '명단 제출 및 계약', dark: false,
+                                        lines: ['신청업체 대상 참가자 명단·위탁계약서 양식 안내', '서류 제출 및 기업부담금 납부 후 개강 준비']
+                                    },
+                                    {
+                                        step: 'STEP 03', title: '전용 사이트 오픈', dark: true,
+                                        lines: ['회사 지정일에 사내 전용 아카이브 오픈', '11.30까지 전 과정 무제한 수강 · 15H 수료증 발급']
+                                    }
+                                ].map(s => (
+                                    <div key={s.step} className={`rounded-3xl p-7 flex flex-col gap-4 ${s.dark ? 'bento-dark text-white' : 'bento-white text-zinc-950'}`}>
+                                        <span className={`self-start px-3 py-1 rounded-full text-xs font-black num-tight ${s.dark ? 'bg-[#E51837] text-white' : 'bg-rose-50 text-[#E51837]'}`}>
+                                            {s.step}
+                                        </span>
+                                        <h4 className="text-xl font-black">{s.title}</h4>
+                                        <ul className={`space-y-2 text-sm font-semibold leading-relaxed ${s.dark ? 'text-zinc-300' : 'text-zinc-600'}`}>
+                                            {s.lines.map(l => (
+                                                <li key={l} className="flex items-start gap-2 break-keep">
+                                                    <span className={`w-1.5 h-1.5 rounded-full mt-2 shrink-0 ${s.dark ? 'bg-rose-400' : 'bg-[#E51837]'}`} />
+                                                    <span>{l}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        // ==========================================
+        // 10. SECTION 07: CLEAN FAQ & HIGH-IMPACT FINAL CTA
+        // ==========================================
+        const V2SectionFaqAndCta = () => {
+            const [ref, inView] = useInViewOnce(0.14);
+            const [openIdx, setOpenIdx] = useState(0);
+
+            return (
+                <section id="sec-faq" ref={ref} className="scroll-mt-32 md:scroll-mt-16 py-24 sm:py-28 bg-white">
+                    <div className={V2_CONTAINER}>
+                        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                            {/* 좌측 4컬럼: 타이틀 & 직접 문의처 */}
+                            <div className={`reveal lg:col-span-4 space-y-5 ${inView ? 'in' : ''}`}>
+                                <span className="text-xs font-extrabold tracking-widest uppercase text-[#E51837]">Q&amp;A · SUPPORT</span>
+                                <h2 className="section-display text-3xl sm:text-4xl font-black text-zinc-950">
+                                    도입 전 궁금한 점을<br />먼저 확인하세요.
+                                </h2>
+                                <p className="text-sm sm:text-base font-semibold text-zinc-500 leading-relaxed">
+                                    우선지원대상 여부 조회부터 기업 맞춤형 커리큘럼 설계까지 KPC 전문 담당자가 직접 안내해 드립니다.
+                                </p>
+                                <div className="pt-3 space-y-2.5 text-sm font-extrabold text-zinc-900">
+                                    <p className="flex items-center gap-2.5"><SvgIcon name="mail" size={16} className="text-[#E51837]" /> flex@kpc.or.kr</p>
+                                    <p className="flex items-center gap-2.5"><SvgIcon name="phone" size={16} className="text-[#E51837]" /> 02-398-4316, 4341</p>
+                                </div>
+                            </div>
+
+                            {/* 우측 8컬럼: 헤어라인 FAQ 아코디언 */}
+                            <div className={`reveal d-1 lg:col-span-8 border-t-2 border-zinc-950 divide-y divide-zinc-200 ${inView ? 'in' : ''}`}>
+                                {FAQ_ITEMS.map((item, idx) => {
+                                    const open = openIdx === idx;
+                                    return (
+                                        <div key={idx}>
+                                            <button
+                                                type="button"
+                                                onClick={() => setOpenIdx(open ? -1 : idx)}
+                                                className="w-full py-6 flex items-center justify-between gap-4 text-left group"
+                                            >
+                                                <span className="flex items-center gap-3.5 text-base sm:text-lg font-extrabold text-zinc-950 group-hover:text-[#E51837] transition-colors">
+                                                    <span className={`num-tight text-sm font-black shrink-0 ${open ? 'text-[#E51837]' : 'text-zinc-400'}`}>Q{idx + 1}</span>
+                                                    <span className="break-keep">{item.q}</span>
+                                                </span>
+                                                <span className={`text-zinc-400 transition-transform duration-200 shrink-0 ${open ? 'rotate-180 text-[#E51837]' : ''}`}>
+                                                    <SvgIcon name="chevronDown" size={20} />
+                                                </span>
+                                            </button>
+                                            {open && (
+                                                <div className="pb-6 pl-8 sm:pl-10 pr-2 space-y-2 text-sm sm:text-[15px] font-semibold text-zinc-600 leading-relaxed">
+                                                    {item.a.map((line, i) => <p key={i} className="break-keep">{line}</p>)}
+                                                    {item.hasCheckLink && (
+                                                        <div className="pt-1">
+                                                            <a
+                                                                href={LINKS.preferredCheck}
+                                                                target="_blank"
+                                                                rel="noopener noreferrer"
+                                                                className="inline-flex items-center gap-1 text-sm font-extrabold text-[#E51837] hover:underline"
+                                                            >
+                                                                우선지원대상기업 확인 가이드 보기 <SvgIcon name="externalLink" size={14} />
+                                                            </a>
+                                                        </div>
+                                                    )}
+                                                </div>
+                                            )}
+                                        </div>
+                                    );
+                                })}
+                            </div>
+                        </div>
+
+                        {/* 파이널 컨버전 배너 */}
+                        <div className={`reveal d-2 mt-20 rounded-[2.25rem] obsidian-stage p-8 sm:p-14 text-white text-center space-y-6 ${inView ? 'in' : ''}`}>
+                            <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-extrabold text-rose-300">
+                                성장하는 당신의 든든한 파트너, KPC
+                            </span>
+                            <h2 className="section-display text-3xl sm:text-5xl font-black text-white break-keep">
+                                우리 회사의 교육 복지,<br />
+                                지금 가장 스마트하게 시작하세요.
+                            </h2>
+                            <p className="text-sm sm:text-base font-semibold text-zinc-300 max-w-xl mx-auto">
+                                1,800여 개 최신 직무·AI 과정과 KAIST LIVE 특강을 연 1.4~2.8만원에 도입할 수 있습니다.
+                            </p>
+                            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                                <a
+                                    href={LINKS.apply}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 px-8 py-4 rounded-2xl bg-[#E51837] hover:bg-[#BE123C] text-white text-base font-extrabold shadow-xl shadow-rose-900/40 transition-all active:scale-95"
+                                >
+                                    <span>ON KPC 교육 신청하기</span>
+                                    <SvgIcon name="arrowUpRight" size={17} />
+                                </a>
+                                <a
+                                    href={LINKS.fullBrochure}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="inline-flex items-center gap-2 px-6 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white text-base font-extrabold transition-colors"
+                                >
+                                    <span>전체 브로슈어 보기</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        };
+
+        const IntroShowcaseV2 = ({ isModalOpen, introReady, progressRef }) => {
+            const [activeId, setActiveId] = useState('sec-hero');
+            const [showTop, setShowTop] = useState(false);
+
+            useEffect(() => {
+                let ticking = false;
+                const update = () => {
+                    const doc = document.documentElement;
+                    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+                    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+                    if (progressRef && progressRef.current) {
+                        progressRef.current.style.transform = `scaleX(${ratio})`;
+                    }
+                    setShowTop(window.scrollY > 420);
+
+                    const anchor = window.innerHeight * 0.36;
+                    let current = V2_SECTIONS[0].id;
+                    for (const sec of V2_SECTIONS) {
+                        const el = document.getElementById(sec.id);
+                        if (el && el.getBoundingClientRect().top <= anchor) {
+                            current = sec.id;
+                        }
+                    }
+                    if (window.scrollY + window.innerHeight >= doc.scrollHeight - 40) {
+                        current = V2_SECTIONS[V2_SECTIONS.length - 1].id;
+                    }
+                    setActiveId(current);
+                    ticking = false;
+                };
+                const onScroll = () => {
+                    if (!ticking) {
+                        requestAnimationFrame(update);
+                        ticking = true;
+                    }
+                };
+                window.addEventListener('scroll', onScroll, { passive: true });
+                window.addEventListener('resize', onScroll, { passive: true });
+                update();
+                return () => {
+                    window.removeEventListener('scroll', onScroll);
+                    window.removeEventListener('resize', onScroll);
+                };
+            }, [progressRef]);
+
+            const jumpTo = useCallback((id) => {
+                const el = document.getElementById(id);
+                if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, []);
+
+            const scrollTop = useCallback(() => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, []);
+
+            return (
+                <React.Fragment>
+                    <div className="w-full bg-white text-zinc-950">
+                        <V2ProductHero onJump={jumpTo} introReady={introReady} />
+                        <V2SectionCompare />
+                        <V2SectionBento />
+                        <V2SectionCatalog />
+                        <V2SectionPricing />
+                        <V2SectionEcosystem />
+                        <V2SectionFaqAndCta />
+                    </div>
+
+                    {!isModalOpen && ReactDOM.createPortal(
+                        <V2FloatingSideNav
+                            activeId={activeId}
+                            onJump={jumpTo}
+                            onTop={scrollTop}
+                            showTop={showTop}
+                        />,
+                        document.body
+                    )}
+                </React.Fragment>
+            );
+        };
+
         // ==========================================
         // 4. 메인 애플리케이션
         // ==========================================
         function App() {
-            const [activeTab, setActiveTab] = useState('intro');
+            const [activeTab, setActiveTab] = useState(() => {
+                try {
+                    const params = new URLSearchParams(window.location.search);
+                    const t = params.get('tab') || params.get('v');
+                    if (t === 'intro2' || t === '2') return 'intro2';
+                    if (t === 'search' || t === 'cart' || t === 'calculator' || t === 'intro') return t;
+                } catch (_) {}
+                return 'intro';
+            });
             const [step, setStep] = useState('loading'); // loading | ready | error
             const [introSplashPhase, setIntroSplashPhase] = useState('active'); // active | exiting | done
             const [introSplashKey, setIntroSplashKey] = useState(0);
@@ -2832,10 +4437,11 @@
             };
 
             const NAV_TABS = [
-                { id: 'intro', label: '사업 소개', icon: 'info' },
-                { id: 'search', label: '과정 검색', icon: 'search' },
-                { id: 'cart', label: '사내 필수과정', icon: 'layout' },
-                { id: 'calculator', label: '견적 계산', icon: 'calculator' }
+                { id: 'intro', label: '사업 소개 (1안)', shortLabel: '소개 1안', icon: 'info' },
+                { id: 'intro2', label: '사업 소개 (2안)', shortLabel: '소개 2안', icon: 'sparkles' },
+                { id: 'search', label: '과정 검색', shortLabel: '과정 검색', icon: 'search' },
+                { id: 'cart', label: '사내 필수과정', shortLabel: '필수과정', icon: 'layout' },
+                { id: 'calculator', label: '견적 계산', shortLabel: '견적 계산', icon: 'calculator' }
             ];
 
             // ==========================================
@@ -2935,7 +4541,7 @@
                     {isMainEntered && (
                         <React.Fragment>
                             {/* 순백 여백 + 입체 레드 리본 + 체커 매트릭스 배경 */}
-                            <EditorialBackdrop />
+                            {activeTab !== 'intro2' && <EditorialBackdrop />}
 
                             <div
                                 className={`min-h-screen flex flex-col ${zoomAnimDone ? '' : 'page-zoom-enter'}`}
@@ -2945,7 +4551,7 @@
                             >
                             {/* 상단 프로스티드 글래스 내비게이션 헤더 */}
                             <header className="no-print sticky top-0 z-40 bg-white/80 backdrop-blur-xl border-b border-slate-200/70">
-                                {activeTab === 'intro' && (
+                                {(activeTab === 'intro' || activeTab === 'intro2') && (
                                     <div className="h-[3px] w-full bg-slate-100 overflow-hidden">
                                         <div
                                             ref={introProgressRef}
@@ -2989,7 +4595,7 @@
                                                     <button
                                                         key={tab.id}
                                                         onClick={() => switchTab(tab.id)}
-                                                        className={`relative px-4 py-2 rounded-xl text-[13px] font-bold flex items-center gap-1.5 transition-all duration-200 ${
+                                                        className={`relative px-3 lg:px-4 py-2 rounded-xl text-[12.5px] lg:text-[13px] font-bold flex items-center gap-1.5 whitespace-nowrap transition-all duration-200 ${
                                                             active
                                                                 ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-200/70'
                                                                 : 'text-slate-500 hover:text-slate-800'
@@ -3021,7 +4627,7 @@
 
                                     {/* 모바일 전용 4단 세그먼트 탭 바 */}
                                     <nav className="md:hidden pb-2.5">
-                                        <div className="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/60">
+                                        <div className="grid grid-cols-5 gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/60">
                                             {NAV_TABS.map(tab => {
                                                 const active = activeTab === tab.id;
                                                 return (
@@ -3042,7 +4648,7 @@
                                                                 </span>
                                                             )}
                                                         </div>
-                                                        <span className="truncate">{tab.label}</span>
+                                                        <span className="truncate">{tab.shortLabel || tab.label}</span>
                                                     </button>
                                                 );
                                             })}
@@ -3053,7 +4659,7 @@
 
                             {/* 메인 콘텐츠 컨테이너 */}
                             <main className={
-                                activeTab === 'intro'
+                                (activeTab === 'intro' || activeTab === 'intro2')
                                     ? "no-print flex-1 w-full"
                                     : "no-print flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-10 pt-6 sm:pt-8 pb-24"
                             }>
@@ -3067,6 +4673,17 @@
                                         links={LINKS}
                                         isModalOpen={Boolean(selectedCourseDetail || confirmClearOpen || confirmDeleteGroup)}
                                         onReplayIntro={replayKineticIntro}
+                                        introReady={isMainEntered}
+                                        progressRef={introProgressRef}
+                                    />
+                                )}
+
+                                {/* ========================================== */}
+                                {/* 1-2. 사업 소개 2안 (플래그십 상품형)        */}
+                                {/* ========================================== */}
+                                {activeTab === 'intro2' && (
+                                    <IntroShowcaseV2
+                                        isModalOpen={Boolean(selectedCourseDetail || confirmClearOpen || confirmDeleteGroup)}
                                         introReady={isMainEntered}
                                         progressRef={introProgressRef}
                                     />
