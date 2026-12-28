@@ -436,19 +436,28 @@
         // 2. 역량 카테고리 및 그룹 테마 정의
         // ==========================================
         const COMMON_COMPETENCY = [
-            "문제해결·의사결정", "보고력", "북러닝", "비즈니스매너",
-            "업무혁신", "외국어", "자기관리", "커뮤니케이션"
+            "커뮤니케이션·협상", "기획력·문제해결", "프레젠테이션·보고·문서작성",
+            "PPT·엑셀·OA", "자기관리·업무혁신", "글로벌 비즈니스"
         ];
         const LEADERSHIP_COMPETENCY = [
-            "갈등관리", "관리자", "리더십일반", "팀워크", "팔로워"
+            "리더십 일반", "관리자·팀장 리더십", "직급별 리더십·팔로워십"
         ];
         const JOB_COMPETENCY = [
-            "경영기획·ESG", "구매·자재", "데이터사이언스(DS)", "디지털전환(DX)",
-            "마케팅·영업·CS", "부동산", "생산·품질", "유통·물류·무역",
-            "인사·총무", "자격증", "재무·회계·원가", "프로젝트관리",
-            "AI활용", "OA활용", "R&D/ISO경영", "경영"
+            "AX·AI 직무융합", "경영기획·ESG·PM", "재무·회계·원가",
+            "인사·총무·노무·법무", "마케팅·영업·CS", "생산·품질·스마트공장",
+            "구매·자재·물류·무역", "R&D·ISO경영", "디자인·영상제작",
+            "IT기획·개발·UI/UX", "클라우드·인프라·보안", "데이터 분석·빅데이터",
+            "부동산"
         ];
-        const ALL_CATEGORIES = [...COMMON_COMPETENCY, ...LEADERSHIP_COMPETENCY, ...JOB_COMPETENCY];
+        const LIFE_TRANSITION_COMPETENCY = [
+            "은퇴·부업·창업·재테크"
+        ];
+        const ALL_CATEGORIES = [
+            ...COMMON_COMPETENCY,
+            ...LEADERSHIP_COMPETENCY,
+            ...JOB_COMPETENCY,
+            ...LIFE_TRANSITION_COMPETENCY
+        ];
 
         const GROUP_THEMES = {
             common: {
@@ -464,7 +473,7 @@
             },
             leadership: {
                 key: "leadership",
-                label: "리더십",
+                label: "리더십 역량",
                 list: LEADERSHIP_COMPETENCY,
                 dot: "bg-blue-600",
                 titleText: "text-blue-700",
@@ -475,7 +484,7 @@
             },
             job: {
                 key: "job",
-                label: "직무역량",
+                label: "직무 역량",
                 list: JOB_COMPETENCY,
                 dot: "bg-[#E51837]",
                 titleText: "text-[#E51837]",
@@ -483,6 +492,17 @@
                 chipActive: "bg-[#E51837] text-white border-[#E51837] shadow-sm",
                 chipHover: "hover:border-rose-300 hover:text-[#E51837]",
                 fallbackBg: "from-[#E51837] to-[#9F0B23]"
+            },
+            life: {
+                key: "life",
+                label: "생애 전환",
+                list: LIFE_TRANSITION_COMPETENCY,
+                dot: "bg-amber-500",
+                titleText: "text-amber-700",
+                badge: "bg-amber-50 text-amber-700 border-amber-200/70",
+                chipActive: "bg-amber-500 text-white border-amber-500 shadow-sm",
+                chipHover: "hover:border-amber-300 hover:text-amber-700",
+                fallbackBg: "from-amber-500 to-orange-600"
             },
             other: {
                 key: "other",
@@ -601,12 +621,14 @@
         const COMMON_NORM = COMMON_COMPETENCY.map(normalize);
         const LEADERSHIP_NORM = LEADERSHIP_COMPETENCY.map(normalize);
         const JOB_NORM = JOB_COMPETENCY.map(normalize);
+        const LIFE_NORM = LIFE_TRANSITION_COMPETENCY.map(normalize);
 
         const getCategoryGroup = (cat) => {
             const n = normalize(cat);
             if (COMMON_NORM.includes(n)) return GROUP_THEMES.common;
             if (LEADERSHIP_NORM.includes(n)) return GROUP_THEMES.leadership;
             if (JOB_NORM.includes(n)) return GROUP_THEMES.job;
+            if (LIFE_NORM.includes(n)) return GROUP_THEMES.life;
             return GROUP_THEMES.other;
         };
 
@@ -2712,16 +2734,17 @@
             const isCompleted = totalCartHours >= targetHours;
 
             const competencyStats = useMemo(() => {
-                const sums = { common: 0, leadership: 0, job: 0, other: 0 };
+                const sums = { common: 0, leadership: 0, job: 0, life: 0, other: 0 };
                 cart.forEach(c => {
                     const grpKey = getCategoryGroup(c.summaryCategory).key;
-                    sums[grpKey] += (Number(c.hours) || 0);
+                    sums[grpKey] = (sums[grpKey] || 0) + (Number(c.hours) || 0);
                 });
                 const total = totalCartHours || 1;
                 return {
                     common: { hours: sums.common, pct: Math.round((sums.common / total) * 100) },
                     leadership: { hours: sums.leadership, pct: Math.round((sums.leadership / total) * 100) },
                     job: { hours: sums.job, pct: Math.round((sums.job / total) * 100) },
+                    life: { hours: sums.life, pct: Math.round((sums.life / total) * 100) },
                     other: { hours: sums.other, pct: Math.round((sums.other / total) * 100) }
                 };
             }, [cart, totalCartHours]);
@@ -3215,7 +3238,7 @@
                                                     </div>
 
                                                     <div className="space-y-3.5">
-                                                        {[GROUP_THEMES.common, GROUP_THEMES.leadership, GROUP_THEMES.job].map(group => {
+                                                        {[GROUP_THEMES.common, GROUP_THEMES.leadership, GROUP_THEMES.job, GROUP_THEMES.life].map(group => {
                                                             const allInGroup = group.list.every(c => selectedCategories.includes(c));
                                                             return (
                                                                 <div key={group.key} className="space-y-2">
@@ -3714,6 +3737,9 @@
                                                             {competencyStats.job.pct > 0 && (
                                                                 <div className="bg-[#E51837] h-full" style={{ width: `${competencyStats.job.pct}%` }}></div>
                                                             )}
+                                                            {competencyStats.life.pct > 0 && (
+                                                                <div className="bg-amber-500 h-full" style={{ width: `${competencyStats.life.pct}%` }}></div>
+                                                            )}
                                                             {competencyStats.other.pct > 0 && (
                                                                 <div className="bg-slate-400 h-full" style={{ width: `${competencyStats.other.pct}%` }}></div>
                                                             )}
@@ -3730,6 +3756,10 @@
                                                             <div className="flex items-center justify-between text-slate-600">
                                                                 <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-[#E51837]"></span>직무</span>
                                                                 <span className="tabular-nums">{formatHours(competencyStats.job.hours)}H ({competencyStats.job.pct}%)</span>
+                                                            </div>
+                                                            <div className="flex items-center justify-between text-slate-600">
+                                                                <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-full bg-amber-500"></span>생애 전환</span>
+                                                                <span className="tabular-nums">{formatHours(competencyStats.life.hours)}H ({competencyStats.life.pct}%)</span>
                                                             </div>
                                                             {competencyStats.other.hours > 0 && (
                                                                 <div className="flex items-center justify-between text-slate-600">
