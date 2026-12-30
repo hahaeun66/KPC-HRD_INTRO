@@ -1823,14 +1823,13 @@
         const V1SectionEdges = () => {
             const [ref, inView] = useInViewOnce(0.18);
             const [phase, setPhase] = useState('idle');
-            const [runKey, setRunKey] = useState(0);
 
             useEffect(() => {
                 if (!inView) return;
                 setPhase('hero');
                 const t = setTimeout(() => setPhase('settled'), 1000);
                 return () => clearTimeout(t);
-            }, [inView, runKey]);
+            }, [inView]);
 
             const ready = phase === 'settled';
 
@@ -1840,7 +1839,6 @@
                         {/* 대형 '4' 스포트라이트 인트로 */}
                         {phase !== 'idle' && (
                             <div
-                                key={runKey}
                                 onClick={() => phase === 'hero' && setPhase('settled')}
                                 className={`four-overlay absolute inset-0 z-20 flex flex-col items-center justify-center text-center select-none bg-white/92 ${
                                     phase === 'hero' ? 'four-overlay-show cursor-pointer' : 'four-overlay-hide'
@@ -1862,16 +1860,7 @@
                         <div className={`w-full space-y-10 transition-all duration-700 ${ready ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-5 pointer-events-none'}`}>
                             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
                                 <div className="space-y-2.5">
-                                    <div className="flex items-center gap-3">
-                                        <span className="mono-tag text-xs font-bold tracking-widest uppercase text-[#E51837]">4 DATA EDGES</span>
-                                        <button
-                                            type="button"
-                                            onClick={() => setRunKey(k => k + 1)}
-                                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-rose-50 text-[11px] font-bold text-zinc-500 hover:text-[#E51837] transition-colors"
-                                        >
-                                            <SvgIcon name="refresh" size={10} /> ‘4’ 다시보기
-                                        </button>
-                                    </div>
+                                    <span className="mono-tag text-xs font-bold tracking-widest uppercase text-[#E51837]">4 DATA EDGES</span>
                                     <h2 className="section-display text-3xl sm:text-5xl font-black text-zinc-950 break-keep">
                                         핵심만 간결하게 <span className="text-[#E51837]">숫자</span>로 담았습니다.
                                     </h2>
