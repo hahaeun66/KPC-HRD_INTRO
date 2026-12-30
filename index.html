@@ -2056,19 +2056,16 @@
                 <section id="sec-catalog" ref={ref} className="scroll-mt-32 md:scroll-mt-16 obsidian-stage text-white py-20 sm:py-28 overflow-hidden">
                     <div className={V1_CONTAINER}>
                         <div className={`reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 ${inView ? 'in' : ''}`}>
-                            <div className="space-y-2.5">
-                                <div className="flex flex-wrap items-center gap-2">
-                                    <span className="mono-tag text-xs font-bold tracking-widest uppercase text-rose-400">
-                                        PORTFOLIO BREAKDOWN · 31 CATEGORIES
-                                    </span>
-                                    <span className="text-[11px] font-bold text-zinc-400">*2026년 기준</span>
-                                </div>
+                            <div className="space-y-2">
+                                <span className="mono-tag text-xs font-bold tracking-widest uppercase text-rose-400">
+                                    PORTFOLIO BREAKDOWN · 31 CATEGORIES
+                                </span>
                                 <h2 className="section-display text-4xl sm:text-5xl lg:text-[60px] font-black text-white break-keep">
                                     <span className="num-tight text-[#E51837]">
                                         <CountUpNumber end={4400} start={0} duration={1000} formatComma={true} trigger={inView} />+
-                                    </span>{' '}
-                                    과정 마감.
+                                    </span>여개의 실무콘텐츠
                                 </h2>
+                                <p className="text-xs font-bold text-zinc-400">*2026년 마감기준.</p>
                             </div>
                             <a
                                 href={LINKS.fullBrochure}
