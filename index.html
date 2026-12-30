@@ -1277,8 +1277,10 @@
             {
                 id: 'job',
                 label: '직무 역량',
-                count: 1290,
-                pct: 70.4,
+                count: 3000,
+                countLabel: '3,000+',
+                pct: 70,
+                pctLabel: '70%+',
                 color: '#E51837',
                 pill: 'bg-rose-500/20 text-rose-300 border-rose-400/30',
                 tags: ['기획·재무', 'OA 활용', '인사·총무', '유통·물류', '마케팅·CS', '생산·품질'],
@@ -1318,9 +1320,11 @@
             },
             {
                 id: 'ai',
-                label: 'AI · DX 특화',
-                count: 295,
-                pct: 16.1,
+                label: 'AI / AX 특화',
+                count: 1400,
+                countLabel: '1,400+',
+                pct: 30,
+                pctLabel: '30%+',
                 color: '#F59E0B',
                 pill: 'bg-amber-500/20 text-amber-200 border-amber-400/30',
                 tags: ['ChatGPT', '업무효율화', 'AI 비즈스킬', 'AI 직무융합', 'AI 영상제작'],
@@ -1652,14 +1656,15 @@
                                     <p className="text-[11px] font-bold text-zinc-400">3개년 내 개발 100%</p>
                                 </div>
 
-                                {/* 직무 비중 70.4% */}
-                                <div className="bento-light rounded-3xl p-5 sm:p-6 space-y-1.5">
+                                {/* 직무 비중 70%+ */}
+                                <div className="bento-light rounded-3xl p-5 sm:p-6 space-y-1">
                                     <span className="mono-tag text-[10px] font-bold tracking-wider text-[#E51837]">JOB FOCUS</span>
                                     <p className="num-tight text-3xl sm:text-4xl font-black text-[#E51837]">
-                                        <CountUpNumber end={70.4} duration={1400} decimals={1} trigger={entered} />
-                                        <span className="text-xl">%</span>
+                                        <CountUpNumber end={70} duration={1400} trigger={entered} />
+                                        <span className="text-xl">%+</span>
                                     </p>
-                                    <p className="text-xs font-extrabold text-zinc-600">직무 실무 중심 비중</p>
+                                    <p className="text-xs font-extrabold text-zinc-700">직무역량 3,000+</p>
+                                    <p className="text-[11px] font-bold text-zinc-500">실무 중심 비중</p>
                                 </div>
                             </div>
                         </div>
@@ -1800,22 +1805,22 @@
 
                                 <div className="flex items-center justify-between gap-4">
                                     <div className="space-y-1">
-                                        <p className="num-tight text-5xl font-black text-white leading-none">
-                                            <CountUpNumber end={295} duration={1300} trigger={inView} />
-                                            <span className="text-2xl text-sky-400 ml-0.5">개</span>
+                                        <p className="num-tight text-4xl sm:text-5xl font-black text-white leading-none">
+                                            <CountUpNumber end={1400} duration={1300} formatComma={true} trigger={inView} />
+                                            <span className="text-2xl text-sky-400 ml-0.5">+개</span>
                                         </p>
-                                        <p className="text-sm font-extrabold text-sky-300">AI · DX 실무 과정</p>
+                                        <p className="text-sm font-extrabold text-sky-300">AI / AX 실무 과정</p>
                                     </div>
                                     <V1RingGauge percent={88} size={94} stroke={8} color="#38BDF8" track="rgba(255,255,255,0.12)" trigger={inView}>
-                                        <span className="num-tight text-sm font-black text-white">AI · DX</span>
-                                        <span className="text-[10px] font-bold text-sky-300">16.1%</span>
+                                        <span className="num-tight text-sm font-black text-white">AI / AX</span>
+                                        <span className="text-[10px] font-bold text-sky-300">30%+</span>
                                     </V1RingGauge>
                                 </div>
 
                                 <div className="space-y-2">
                                     <h3 className="text-base font-extrabold text-zinc-100">2025 AI 콘텐츠 부문 최우수상</h3>
                                     <p className="text-xs font-bold text-zinc-400 pt-3 border-t border-white/10">
-                                        매월 QI 검증 신규 AI·DX 업데이트
+                                        매월 QI 검증 신규 AI·AX 업데이트
                                     </p>
                                 </div>
                             </div>
@@ -2111,10 +2116,10 @@
                                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
                                         <span className="text-xs font-extrabold text-zinc-400">{active.label}</span>
                                         <span className="num-tight text-4xl font-black text-white mt-0.5">
-                                            {active.count.toLocaleString()}
+                                            {active.countLabel || active.count.toLocaleString()}
                                         </span>
                                         <span className="num-tight text-xs font-extrabold mt-0.5" style={{ color: active.color }}>
-                                            {active.pct}%
+                                            {active.pctLabel || `${active.pct}%`}
                                         </span>
                                     </div>
                                 </div>
@@ -2138,7 +2143,7 @@
                                                     <span className="w-2 h-2 rounded-full" style={{ backgroundColor: t.color }} />
                                                     {t.label}
                                                 </span>
-                                                <span className={`num-tight text-[11px] ${sel ? 'text-zinc-600' : 'text-zinc-400'}`}>{t.pct}%</span>
+                                                <span className={`num-tight text-[11px] ${sel ? 'text-zinc-600' : 'text-zinc-400'}`}>{t.pctLabel || `${t.pct}%`}</span>
                                             </button>
                                         );
                                     })}
@@ -2149,7 +2154,7 @@
                             <div className="lg:col-span-7 space-y-5">
                                 <div className="flex flex-wrap items-center justify-between gap-2">
                                     <span className={`px-3 py-1 rounded-full border text-xs font-extrabold ${active.pill}`}>
-                                        {active.label} · {active.count.toLocaleString()}개 ({active.pct}%)
+                                        {active.label} · {active.countLabel || active.count.toLocaleString()}개 ({active.pctLabel || `${active.pct}%`})
                                     </span>
                                     <div className="flex flex-wrap gap-1.5">
                                         {active.tags.map(tag => (
