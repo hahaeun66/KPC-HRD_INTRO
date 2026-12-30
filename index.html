@@ -1264,10 +1264,10 @@
         };
 
         const V1_SECTIONS = [
-            { id: 'sec-hero', num: '01', label: '핵심 요약', desc: '연 1.4만원 · 정부 90% 지원', dark: false },
+            { id: 'sec-hero', num: '01', label: '핵심 요약', desc: '연 1.4만원(우선지원) · 90% 지원', dark: false },
             { id: 'sec-honors', num: '02', label: '주요 성과', desc: '대상 · 최우수상 · S등급', dark: true },
             { id: 'sec-edges', num: '03', label: '4가지 강점', desc: '비용 · 최신성 · 3無 · 리포트', dark: false },
-            { id: 'sec-catalog', num: '04', label: '1,800+ 콘텐츠', desc: '부문별 비중 & KAIST LIVE', dark: true },
+            { id: 'sec-catalog', num: '04', label: '4,400+ 콘텐츠', desc: '부문별 비중 (*2026년 기준)', dark: true },
             { id: 'sec-pricing', num: '05', label: '비용 시뮬레이터', desc: '기업 부담 vs 정부 지원', dark: false },
             { id: 'sec-flow', num: '06', label: '확장 & 도입', desc: 'ON·OFF 연계 & 3단계 시작', dark: false },
             { id: 'sec-faq', num: '07', label: 'Q&A · 문의', desc: '핵심 확인사항 및 신청', dark: false }
@@ -1568,8 +1568,11 @@
                                         연 <span className="text-[#E51837]">1.4만원</span>,<br />
                                         전 직원 무제한 성장.
                                     </h1>
+                                    <p className="text-[11px] sm:text-xs font-bold text-zinc-500 -mt-1">
+                                        *우선지원대상 기업 기준 (정부 90% 지원 · 대규모 기업 연 2.8만원)
+                                    </p>
                                     <p className="text-lg sm:text-xl font-bold text-zinc-600 break-keep">
-                                        70년 KPC 검증 <span className="text-zinc-950 font-black">1,800+</span> 과정 · <span className="text-[#E51837] font-black">NETFLIX</span>처럼 간편한 기업 구독
+                                        70년 KPC 검증 <span className="text-zinc-950 font-black">4,400+</span> 과정 마감 <span className="text-xs font-bold text-zinc-400">(*2026년 기준)</span> · <span className="text-[#E51837] font-black">NETFLIX</span>처럼 간편한 기업 구독
                                     </p>
                                 </div>
 
@@ -1627,6 +1630,7 @@
                                             <span className="line-through text-zinc-500 mr-1.5">14만원</span>
                                             <span className="text-white font-black">→ 연 14,000원</span> / 인
                                         </p>
+                                        <p className="text-[10.5px] font-bold text-zinc-400">*우선지원대상 기업 기준</p>
                                     </div>
                                     <V1RingGauge percent={90} size={112} stroke={10} color="#E51837" track="rgba(255,255,255,0.12)" trigger={entered}>
                                         <span className="num-tight text-xl font-black text-white">1/10</span>
@@ -1634,14 +1638,18 @@
                                     </V1RingGauge>
                                 </div>
 
-                                {/* 1,800+ 과정 */}
-                                <div className="bento-white rounded-3xl p-5 sm:p-6 space-y-1.5">
-                                    <span className="mono-tag text-[10px] font-bold tracking-wider text-zinc-400">CONTENTS</span>
+                                {/* 4,400+ 과정 마감 */}
+                                <div className="bento-white rounded-3xl p-5 sm:p-6 space-y-1">
+                                    <div className="flex items-center justify-between gap-1">
+                                        <span className="mono-tag text-[10px] font-bold tracking-wider text-zinc-400">CONTENTS</span>
+                                        <span className="text-[10px] font-bold text-zinc-400">*2026년 기준</span>
+                                    </div>
                                     <p className="num-tight text-3xl sm:text-4xl font-black text-zinc-950">
-                                        <CountUpNumber end={1800} duration={1400} formatComma={true} trigger={entered} />
+                                        <CountUpNumber end={4400} duration={1400} formatComma={true} trigger={entered} />
                                         <span className="text-[#E51837]">+</span>
                                     </p>
-                                    <p className="text-xs font-extrabold text-zinc-500">3개년 내 개발 100%</p>
+                                    <p className="text-xs font-extrabold text-zinc-700">과정 마감</p>
+                                    <p className="text-[11px] font-bold text-zinc-400">3개년 내 개발 100%</p>
                                 </div>
 
                                 {/* 직무 비중 70.4% */}
@@ -1807,7 +1815,7 @@
                                 <div className="space-y-2">
                                     <h3 className="text-base font-extrabold text-zinc-100">2025 AI 콘텐츠 부문 최우수상</h3>
                                     <p className="text-xs font-bold text-zinc-400 pt-3 border-t border-white/10">
-                                        매월 QI 검증 신규 AI·DX 업데이트 + KAIST LIVE
+                                        매월 QI 검증 신규 AI·DX 업데이트
                                     </p>
                                 </div>
                             </div>
@@ -1884,9 +1892,12 @@
                                         <span className="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold">01 · 교육비 지원</span>
                                         <span className="num-tight text-2xl font-black">-90%</span>
                                     </div>
-                                    <h3 className="text-2xl sm:text-3xl font-black leading-tight">
-                                        정상가 14만원 → <span className="underline decoration-rose-200/70">연 1.4만원</span>
-                                    </h3>
+                                    <div>
+                                        <h3 className="text-2xl sm:text-3xl font-black leading-tight">
+                                            정상가 14만원 → <span className="underline decoration-rose-200/70">연 1.4만원</span>
+                                        </h3>
+                                        <p className="text-[11px] font-bold text-rose-100/90 mt-1">*우선지원대상 기업 기준</p>
+                                    </div>
 
                                     {/* Visual Cost Compression Bars */}
                                     <div className="space-y-3.5 pt-1">
@@ -2022,7 +2033,7 @@
         };
 
         // ==========================================
-        // 7. SECTION 04: 1,800+ 콘텐츠 인터랙티브 도넛 인포그래픽 (다크 옵시디언)
+        // 7. SECTION 04: 4,400+ 콘텐츠 인터랙티브 도넛 인포그래픽 (다크 옵시디언)
         // ==========================================
         const V1SectionCatalog = ({ newestCourses = [], totalCount = 0, onSelectCourse, switchTab }) => {
             const trackPreview = useMemo(() => {
@@ -2046,14 +2057,17 @@
                     <div className={V1_CONTAINER}>
                         <div className={`reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 ${inView ? 'in' : ''}`}>
                             <div className="space-y-2.5">
-                                <span className="mono-tag text-xs font-bold tracking-widest uppercase text-rose-400">
-                                    PORTFOLIO BREAKDOWN · 31 CATEGORIES
-                                </span>
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <span className="mono-tag text-xs font-bold tracking-widest uppercase text-rose-400">
+                                        PORTFOLIO BREAKDOWN · 31 CATEGORIES
+                                    </span>
+                                    <span className="text-[11px] font-bold text-zinc-400">*2026년 기준</span>
+                                </div>
                                 <h2 className="section-display text-4xl sm:text-5xl lg:text-[60px] font-black text-white break-keep">
                                     <span className="num-tight text-[#E51837]">
-                                        <CountUpNumber end={1800} start={0} duration={1000} formatComma={true} trigger={inView} />여 개
+                                        <CountUpNumber end={4400} start={0} duration={1000} formatComma={true} trigger={inView} />+
                                     </span>{' '}
-                                    실무 콘텐츠.
+                                    과정 마감.
                                 </h2>
                             </div>
                             <a
@@ -2162,21 +2176,6 @@
                                             </span>
                                         </div>
                                     ))}
-                                </div>
-
-                                {/* KAIST LIVE 콤팩트 배너 */}
-                                <div className="rounded-2xl bg-gradient-to-r from-[#E51837] to-[#9F0F26] p-5 flex flex-wrap items-center justify-between gap-4">
-                                    <div className="space-y-1">
-                                        <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-rose-100">
-                                            <SvgIcon name="zap" size={12} /> KAIST 교수진 LIVE · 11회차 무료 제공
-                                        </span>
-                                        <p className="text-base sm:text-lg font-black text-white">
-                                            AI X Industry (AI Trend · 의료 · 반도체 · 금융 · 법무)
-                                        </p>
-                                    </div>
-                                    <span className="px-3.5 py-1.5 rounded-xl bg-black/25 text-xs font-extrabold text-white">
-                                        참여기업 전용
-                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -2437,12 +2436,11 @@
                                 <span className="text-xs font-extrabold text-zinc-500">한국산업인력공단 인증 우수훈련기관</span>
                             </div>
 
-                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                 {[
-                                    { n: '01', tag: 'ONLINE', cls: 'bg-rose-50 text-[#E51837]', title: 'HRD 아카이브', sub: '1,800+ 무제한 · AI 큐레이션' },
-                                    { n: '02', tag: 'LIVE', cls: 'bg-indigo-50 text-indigo-700', title: 'KAIST 산업 LIVE', sub: '참여기업 특별 무료 특강' },
-                                    { n: '03', tag: 'ON · OFF', cls: 'bg-emerald-50 text-emerald-700', title: '인재키움 프리미엄', sub: '대면·방문교육 90% 지원' },
-                                    { n: '04', tag: 'TOTAL', cls: 'bg-zinc-950 text-white', title: '자격·인증·컨설팅', sub: 'AI-POT · SMAT · NCSI·NBCI' }
+                                    { n: '01', tag: 'ONLINE', cls: 'bg-rose-50 text-[#E51837]', title: 'HRD 아카이브', sub: '4,400+ 과정 마감(*2026년 기준) · AI 큐레이션' },
+                                    { n: '02', tag: 'ON · OFF', cls: 'bg-emerald-50 text-emerald-700', title: '인재키움 프리미엄', sub: '대면·방문교육 90% 지원' },
+                                    { n: '03', tag: 'TOTAL', cls: 'bg-zinc-950 text-white', title: '자격·인증·컨설팅', sub: 'AI-POT · SMAT · NCSI·NBCI' }
                                 ].map((c, idx) => (
                                     <div key={c.n} className={`reveal d-${idx + 1} bento-white rounded-3xl p-6 space-y-4 ${inView ? 'in' : ''}`}>
                                         <div className="flex items-center justify-between">
