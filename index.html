@@ -232,7 +232,7 @@
         .marquee-track {
             display: flex;
             width: max-content;
-            animation: marqueeLeft 32s linear infinite;
+            animation: marqueeLeft 52s linear infinite;
             will-change: transform;
         }
         .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
@@ -1332,12 +1332,7 @@
             }
         ];
 
-        const V1_MARQUEE_TAGS = [
-            '2025 AI 콘텐츠 최우수상', '2026 우수사례 대상', '2026 성과평가 S등급',
-            'Since 1957 · 70년 업력', '직무 1,290개 (70.4%)', 'AI·DX 295개',
-            'KAIST 산업 LIVE 11회', '3개년 개발 100%', '신청·과제·평가 3無',
-            '누적 15H 수료증', '우선지원 연 14,000원', '동종업계 분석 Report'
-        ];
+        const V1_MARQUEE_TAGS = ALL_CATEGORIES;
 
         // 재사용 가능한 SVG 모션 링 인포그래픽
         const V1RingGauge = ({ percent = 90, size = 120, stroke = 10, color = "#E51837", track = "#e4e4e7", trigger = true, children }) => {
@@ -2261,14 +2256,18 @@
                         )}
                     </div>
 
-                    {/* 무한 키워드 마키 */}
+                    {/* 전체 교육 카테고리 롤링 배너 */}
                     <div className="mt-12 marquee-wrap marquee-mask overflow-hidden select-none">
                         <div className="marquee-track flex items-center gap-3">
-                            {[...V1_MARQUEE_TAGS, ...V1_MARQUEE_TAGS].map((kw, i) => (
-                                <span key={i} className="px-4 py-2 rounded-full bg-white/[0.06] border border-white/10 text-xs sm:text-sm font-bold text-zinc-300 whitespace-nowrap">
-                                    {kw}
-                                </span>
-                            ))}
+                            {[...V1_MARQUEE_TAGS, ...V1_MARQUEE_TAGS].map((cat, i) => {
+                                const grp = getCategoryGroup(cat);
+                                return (
+                                    <span key={i} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.06] border border-white/10 text-xs sm:text-sm font-bold text-zinc-200 whitespace-nowrap">
+                                        <span className={`w-2 h-2 rounded-full shrink-0 ${grp.dot}`} />
+                                        <span>{cat}</span>
+                                    </span>
+                                );
+                            })}
                         </div>
                     </div>
                 </section>
