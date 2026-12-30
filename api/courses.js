@@ -108,11 +108,15 @@ module.exports = async function handler(req, res) {
         const rowsS1 = parseCSV(text1);
         const rowsS2 = parseCSV(text2);
 
-        // 시트1 매핑: A(0)제목, B(1)소개, C(2)대상, D(3)목표, E(4)내용, F(5)분야, G(6)차시, H(7)시간, N(13)맛보기강의
+        const isSheetError = (val) => /^#(N\/A|REF!|VALUE!|NAME\?|DIV\/0!|NUM!|ERROR!)$/i.test(val);
+
+        // 시트1 매핑: A(0)제목, B(1)소개, C(2)대상, D(3)목표, E(4)내용, F(5)분야, G(6)차시, H(7)시간, I(8)과정코드, M(12)/N(13)맛보기강의·개발연도
         const detailsMap = {};
         rowsS1.slice(2).forEach((row) => {
             const title = cleanStr(row[0]);
-            if (title) {
+            if (title && !isSheetError(title)) {
+                const rawCol13 = cleanStr(row[13]);
+                const devYear = /^(19|20)\d{2}$/.test(rawCol13) ? Number(rawCol13) : 0;
                 detailsMap[title] = {
                     title,
                     intro: cleanStr(row[1]),
@@ -122,7 +126,9 @@ module.exports = async function handler(req, res) {
                     category: cleanStr(row[5]),
                     sessions: cleanStr(row[6]),
                     hours: parseFloat(cleanStr(row[7])) || 0,
-                    sampleLink: getSafeUrl(row[13])
+                    courseCode: cleanStr(row[8]),
+                    devYear,
+                    sampleLink: getSafeUrl(row[13]) || getSafeUrl(row[12])
                 };
             }
         });
@@ -130,7 +136,11 @@ module.exports = async function handler(req, res) {
         // 시트2 매핑 및 공개 필드 화이트리스트 구성 (내부 메모·비공개 열 차단)
         const courses = rowsS2
             .slice(2)
-            .filter((row) => row.length >= 2 && cleanStr(row[1]))
+            .filter((row) => {
+                if (row.length < 2) return false;
+                const title = cleanStr(row[1]);
+                return Boolean(title) && !isSheetError(title);
+            })
             .map((row, idx) => {
                 const title = cleanStr(row[1]);
                 const detail = detailsMap[title] || {};
@@ -146,6 +156,8 @@ module.exports = async function handler(req, res) {
                     category: detail.category || summaryCategory,
                     sessions: detail.sessions || '',
                     hours: detail.hours || 0,
+                    courseCode: detail.courseCode || '',
+                    devYear: detail.devYear || 0,
                     sampleLink: detail.sampleLink || '',
                     summaryIntro: cleanStr(row[2]) || detail.intro || '',
                     summaryTarget: cleanStr(row[3]) || detail.target || '',
